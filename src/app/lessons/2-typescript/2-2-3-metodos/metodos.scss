@@ -1,0 +1,76 @@
+@use '../../shared-lesson' as *;
+
+.concepts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.concept-box {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.concept-title {
+  font-family: monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #a5b4fc;
+  margin-bottom: 6px;
+}
+
+.concept-desc {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.5;
+  code { @extend .inline-code; }
+}
+
+/* ── Score demo ──────────────────────────────────────── */
+.score-demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.op-sym {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.static-demo {
+  background: #1e293b;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.score-display {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.sd-label { font-size: 0.68rem; color: #475569; text-transform: uppercase; margin-bottom: 4px; }
+.sd-value { font-size: 2rem; font-weight: 700; font-family: monospace; color: #fbbf24; }
+.sd-hint  { font-size: 0.68rem; color: #475569; margin-top: 4px; }
+
+.error-msg {
+  font-size: 0.78rem;
+  color: #f87171;
+  padding: 8px 12px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 6px;
+}

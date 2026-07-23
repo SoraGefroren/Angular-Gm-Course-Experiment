@@ -1,0 +1,171 @@
+<div class="lesson-page">
+
+  <header class="lesson-header">
+    <span class="lesson-badge badge-amber">1.4.2</span>
+    <div>
+      <h2 class="lesson-title">Templates y Data Binding</h2>
+      <p class="lesson-subtitle">La magia que sincroniza TypeScript con el HTML automáticamente.</p>
+    </div>
+  </header>
+
+  <!-- Tipos de binding -->
+  <section class="card">
+    <h3 class="card-title">📖 Los 4 Tipos de Data Binding</h3>
+    <div class="binding-grid">
+      <div class="binding-card bc-interpolation">
+        <div class="bc-header">① Interpolación <code>{{ '{{ }}' }}</code></div>
+        <div class="bc-desc">Muestra valores de TS en el HTML. Solo lectura.</div>
+        <code class="bc-example">{{ '{{ puntuacion }}' }}</code>
+      </div>
+      <div class="binding-card bc-property">
+        <div class="bc-header">② Property Binding <code>[prop]</code></div>
+        <div class="bc-desc">Enlaza una propiedad HTML con un valor de TS.</div>
+        <code class="bc-example">[disabled]="condicion"</code>
+      </div>
+      <div class="binding-card bc-event">
+        <div class="bc-header">③ Event Binding <code>(evento)</code></div>
+        <div class="bc-desc">Ejecuta código TS cuando ocurre un evento del usuario.</div>
+        <code class="bc-example">(click)="accion()"</code>
+      </div>
+      <div class="binding-card bc-twoway">
+        <div class="bc-header">④ Two-Way <code>[(ngModel)]</code></div>
+        <div class="bc-desc">Combina ② y ③. El cambio fluye en ambas direcciones.</div>
+        <code class="bc-example">[(ngModel)]="propiedad"</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo 1: Interpolación -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo ① — Interpolación <code>{{ '{{ }}' }}</code></h3>
+    <div class="demo-row">
+      <div class="demo-controls">
+        <label class="field-label">
+          Nombre del juego
+          <input class="demo-input" [value]="nombreJuego()" (input)="nombreJuego.set($any($event.target).value)"/>
+        </label>
+        <label class="field-label">
+          Puntuación
+          <input class="demo-input" type="number" [value]="puntuacion()" (input)="puntuacion.set(+$any($event.target).value)"/>
+        </label>
+      </div>
+      <div class="demo-output">
+        <div class="screen-mock">
+          <h3 class="game-title">{{ nombreJuego() }}</h3>
+          <p class="game-score">Puntuación: {{ puntuacion() }}</p>
+          <p class="game-calc">El doble: {{ puntuacion() * 2 }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">código</div>
+      <pre class="code-block"><code>{{ codeInterpolacion }}</code></pre>
+    </div>
+  </section>
+
+  <!-- Demo 2: Property Binding -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo ② — Property Binding <code>[propiedad]</code></h3>
+    <div class="demo-row">
+      <div class="demo-controls">
+        <label class="toggle-label">
+          <input type="checkbox" [checked]="botonDesactivado()" (change)="botonDesactivado.set(!botonDesactivado())"/>
+          <code>[disabled]="{{ botonDesactivado() }}"</code>
+        </label>
+        <label class="field-label mt-4">
+          URL de la imagen <code>[src]</code>
+          <input class="demo-input" [value]="imagenUrl()" (input)="imagenUrl.set($any($event.target).value)"/>
+        </label>
+      </div>
+      <div class="demo-output flex-col">
+        <img [src]="imagenUrl()" alt="nave" class="demo-img"/>
+        <button class="btn btn-amber mt-3" [disabled]="botonDesactivado()">
+          🚀 Disparar
+        </button>
+        <p class="hint-text">{{ botonDesactivado() ? '❌ Botón desactivado' : '✅ Botón activado' }}</p>
+      </div>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">código</div>
+      <pre class="code-block"><code>{{ codePropertyBinding }}</code></pre>
+    </div>
+  </section>
+
+  <!-- Demo 3: Event Binding -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo ③ — Event Binding <code>(evento)</code></h3>
+    <div class="demo-row">
+      <div class="demo-controls">
+        <button class="btn btn-amber" (click)="manejarClic()">
+          🎯 (click) → +10 puntos
+        </button>
+        <div
+          class="nave-hover mt-3"
+          (mouseover)="manejarMouseover()"
+          title="Pasa el mouse por encima"
+        >
+          🚀 (mouseover) → hover aquí
+        </div>
+        <input
+          class="demo-input mt-3"
+          placeholder="(keydown) → escribe aquí"
+          (keydown)="manejarTecla($event)"
+        />
+      </div>
+      <div class="demo-output flex-col">
+        <div class="event-stat">
+          <span class="stat-label">Puntos:</span>
+          <span class="stat-value">{{ contadorEventos() }}</span>
+        </div>
+        <div class="event-stat mt-3">
+          <span class="stat-label">Último evento:</span>
+          <span class="stat-event">{{ ultimoEvento() }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">código</div>
+      <pre class="code-block"><code>{{ codeEventBinding }}</code></pre>
+    </div>
+  </section>
+
+  <!-- Demo 4: Two-Way -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo ④ — Two-Way Binding <code>[(ngModel)]</code></h3>
+    <div class="demo-row">
+      <div class="demo-controls">
+        <label class="field-label">
+          Nombre del jugador
+          <input class="demo-input" [(ngModel)]="twowayModel" (ngModelChange)="syncSignal($event)"/>
+        </label>
+        <div class="info-box mt-4">
+          <span class="info-icon">💡</span>
+          <p><code>[(ngModel)]</code> es como escribir <code>[value]="x"</code> + <code>(input)="x=$event"</code> al mismo tiempo.</p>
+        </div>
+      </div>
+      <div class="demo-output">
+        <div class="screen-mock">
+          <p class="greeting">👋 ¡Hola, <strong>{{ nombreJugador() }}</strong>!</p>
+          <p class="hint-text">Escribe en el campo y esta línea se actualiza en tiempo real.</p>
+        </div>
+      </div>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">código</div>
+      <pre class="code-block"><code>{{ codeTwoWay }}</code></pre>
+    </div>
+  </section>
+
+  <!-- Puntos clave -->
+  <section class="card key-points">
+    <h3 class="card-title">✅ Puntos Clave</h3>
+    <ul class="key-list">
+      <li><code>{{ '{{ expr }}' }}</code> interpola cualquier expresión TypeScript válida.</li>
+      <li><code>[propiedad]</code> flujo <strong>TS → HTML</strong>. Los corchetes indican "el valor viene del código".</li>
+      <li><code>(evento)</code> flujo <strong>HTML → TS</strong>. Los paréntesis indican "escucha este evento".</li>
+      <li><code>[(ngModel)]</code> = two-way: requiere importar <code>FormsModule</code>.</li>
+      <li>Angular actualiza el DOM automáticamente cuando cambian los valores. No necesitas <code>document.getElementById</code>.</li>
+    </ul>
+  </section>
+
+</div>

@@ -1,0 +1,112 @@
+<div class="lesson-page">
+
+  <header class="lesson-header">
+    <span class="lesson-badge badge-blue">2.2.1</span>
+    <div>
+      <h2 class="lesson-title">Clases y Herencia</h2>
+      <p class="lesson-subtitle">Plantillas para crear objetos con propiedades y comportamiento definidos.</p>
+    </div>
+  </header>
+
+  <!-- Jerarquía visual -->
+  <section class="card">
+    <h3 class="card-title">📖 Jerarquía de Clases del Juego</h3>
+    <div class="hierarchy">
+      <div class="class-box base-class">
+        <div class="class-name">Entidad</div>
+        <div class="class-props">nombre: string<br>x: number / y: number</div>
+        <div class="class-methods">mover(dx, dy): void</div>
+      </div>
+      <div class="hierarchy-arrows">
+        <div class="arrow-branch">extends ↗</div>
+        <div class="arrow-branch">extends ↘</div>
+      </div>
+      <div class="hierarchy-children">
+        <div class="class-box child-class jugador-class">
+          <div class="class-name">Jugador</div>
+          <div class="class-props">vidas: number<br>puntuacion: number</div>
+          <div class="class-methods">disparar(): void</div>
+          <div class="class-inherited">+ hereda Entidad</div>
+        </div>
+        <div class="class-box child-class enemigo-class">
+          <div class="class-name">Enemigo</div>
+          <div class="class-props">velocidad: number</div>
+          <div class="class-methods">atacar(): void</div>
+          <div class="class-inherited">+ hereda Entidad</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo interactivo -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo — Instancias en Acción</h3>
+    <div class="game-demo">
+
+      <!-- Jugador -->
+      <div class="entity-panel player-panel">
+        <div class="ep-header">🚀 Jugador</div>
+        <div class="ep-stat">Nombre: <strong>{{ jugador().nombre }}</strong></div>
+        <div class="ep-stat">Posición: <strong>({{ jugador().x }}, {{ jugador().y }})</strong></div>
+        <div class="ep-stat">Vidas: <strong>{{ jugador().vidas }}</strong></div>
+        <div class="ep-stat">Puntos: <strong>{{ jugador().puntuacion }}</strong></div>
+        <div class="ep-btns">
+          <button class="btn btn-ghost btn-sm" (click)="moverJugador(-30, 0)">◀</button>
+          <button class="btn btn-ghost btn-sm" (click)="moverJugador(30, 0)">▶</button>
+          <button class="btn btn-amber btn-sm" (click)="disparar()">💥 Disparar</button>
+        </div>
+      </div>
+
+      <!-- Enemigos -->
+      @for (e of enemigos(); track e.nombre; let i = $index) {
+        <div class="entity-panel enemy-panel">
+          <div class="ep-header">👾 {{ e.nombre }}</div>
+          <div class="ep-stat">Posición: <strong>({{ e.x }}, {{ e.y }})</strong></div>
+          <div class="ep-stat">Velocidad: <strong>{{ e.velocidad }}</strong></div>
+          <div class="ep-btns">
+            <button class="btn btn-ghost btn-sm" (click)="moverEnemigo(i)">⬇ Mover</button>
+            <button class="btn btn-red btn-sm" (click)="atacarEnemigo(i)">⚔️ Atacar</button>
+          </div>
+        </div>
+      }
+
+    </div>
+
+    <!-- Log -->
+    <div class="code-tabs mt-4">
+      <div class="code-tab-label" style="display:flex;justify-content:space-between">
+        <span>Consola de eventos</span>
+        <button class="btn btn-ghost btn-sm" (click)="clearLog()">Limpiar</button>
+      </div>
+      <div class="output-log">
+        @if (log().length === 0) {
+          <span class="output-empty">Haz clic en los botones para ver los métodos en acción...</span>
+        }
+        @for (entry of log(); track $index) {
+          <div>▶ {{ entry }}</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Código -->
+  <section class="card">
+    <h3 class="card-title">📝 Código de Referencia</h3>
+    <div class="code-tabs">
+      <div class="code-tab-label">clases-herencia.ts</div>
+      <pre class="code-block"><code>{{ codeClases }}</code></pre>
+    </div>
+  </section>
+
+  <section class="card key-points">
+    <h3 class="card-title">✅ Puntos Clave</h3>
+    <ul class="key-list">
+      <li>Una <strong>clase</strong> es una plantilla para crear objetos con propiedades y métodos.</li>
+      <li><code>new Jugador('Héroe')</code> crea una <em>instancia</em> de la clase.</li>
+      <li><code>extends</code> indica herencia: la clase hija obtiene todas las propiedades y métodos del padre.</li>
+      <li><code>super()</code> en el constructor hijo llama al constructor del padre — <strong>obligatorio</strong> cuando usas <code>extends</code>.</li>
+      <li>La clase hija puede agregar sus propias propiedades y métodos, o sobreescribir los del padre.</li>
+    </ul>
+  </section>
+
+</div>

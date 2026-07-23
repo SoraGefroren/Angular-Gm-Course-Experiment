@@ -1,0 +1,125 @@
+<div class="lesson-page">
+
+  <header class="lesson-header">
+    <span class="lesson-badge badge-emerald">3.1.1</span>
+    <div>
+      <h2 class="lesson-title">Ciclo de Vida de Componentes</h2>
+      <p class="lesson-subtitle">Hooks que Angular llama en cada etapa: nace, cambia, muere.</p>
+    </div>
+  </header>
+
+  <!-- Hooks -->
+  <section class="card">
+    <h3 class="card-title">📖 Los Hooks Más Importantes</h3>
+    <div class="hooks-timeline">
+      <div class="hook-item hook-changes">
+        <div class="hook-badge">ngOnChanges</div>
+        <div class="hook-when">Cada vez que cambia un <code>&#64;Input</code></div>
+        <div class="hook-use">Reacciona a cambios del padre</div>
+      </div>
+      <div class="hook-arrow">↓</div>
+      <div class="hook-item hook-init">
+        <div class="hook-badge">ngOnInit</div>
+        <div class="hook-when">Una vez, al inicializar</div>
+        <div class="hook-use">Cargar datos, iniciar lógica, iniciar timers</div>
+      </div>
+      <div class="hook-arrow">↓ (el componente vive aquí)</div>
+      <div class="hook-item hook-destroy">
+        <div class="hook-badge">ngOnDestroy</div>
+        <div class="hook-when">Al destruir el componente</div>
+        <div class="hook-use">¡LIMPIAR! timers, suscripciones, event listeners</div>
+      </div>
+    </div>
+    <div class="warn-box mt-4">
+      <span class="info-icon">⚠️</span>
+      <p><strong>Memory Leak:</strong> Si creas un <code>setInterval</code> en <code>ngOnInit</code> pero no lo limpias en <code>ngOnDestroy</code>, el timer seguirá corriendo aunque el componente ya no esté en pantalla.</p>
+    </div>
+  </section>
+
+  <!-- Demo interactivo -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo — Ciclo de Vida en Tiempo Real</h3>
+    <p class="theory-text">Controla el temporizador y observa cómo se disparan los hooks:</p>
+
+    <div class="lifecycle-demo">
+      <div class="lc-controls">
+        <div class="lc-row">
+          <button class="btn btn-blue" (click)="toggleTimer()">
+            {{ mostrarTimer() ? '💀 Destruir componente' : '🌱 Crear componente' }}
+          </button>
+        </div>
+        @if (mostrarTimer()) {
+          <div class="lc-row">
+            <span class="field-label-text">Cambiar <code>&#64;Input duracion</code>:</span>
+            <div class="dur-btns">
+              @for (d of [5, 10, 15, 20]; track d) {
+                <button class="btn btn-ghost btn-sm" [class.btn-amber]="duracion() === d" (click)="changeDuracion(d)">{{ d }}s</button>
+              }
+            </div>
+          </div>
+          <div class="lc-row">
+            <button class="btn btn-ghost btn-sm" (click)="timerActivo.set(!timerActivo())">
+              {{ timerActivo() ? '⏸ Pausar' : '▶ Reanudar' }}
+            </button>
+          </div>
+        }
+      </div>
+
+      <div class="lc-preview">
+        @if (mostrarTimer()) {
+          <app-temporizador-demo
+            [duracion]="duracion()"
+            [activo]="timerActivo()"
+            (tick)="onTick($event)"
+          />
+        } @else {
+          <div class="no-component">
+            <span>—</span>
+            <small>Componente no existe en el DOM</small>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Log de hooks -->
+    <div class="code-tabs mt-4">
+      <div class="code-tab-label" style="display:flex;justify-content:space-between">
+        <span>Log de Lifecycle Hooks</span>
+        <button class="btn btn-ghost btn-sm" (click)="clearLog()">Limpiar</button>
+      </div>
+      <div class="output-log">
+        @if (log().length === 0) {
+          <span class="output-empty">Los hooks aparecerán aquí cuando se disparen...</span>
+        }
+        @for (entry of log(); track $index) {
+          <div>
+            <span class="log-ts">{{ entry.ts }}</span>
+            <span class="log-lifecycle">[{{ entry.hook }}]</span>
+            <span> {{ entry.msg }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Código -->
+  <section class="card">
+    <h3 class="card-title">📝 Código de Referencia</h3>
+    <div class="code-tabs">
+      <div class="code-tab-label">ciclo-vida.ts</div>
+      <pre class="code-block"><code>{{ codeLifecycle }}</code></pre>
+    </div>
+  </section>
+
+  <section class="card key-points">
+    <h3 class="card-title">✅ Puntos Clave</h3>
+    <ul class="key-list">
+      <li>Implementa la interfaz del hook (<code>implements OnInit</code>) para que TypeScript te ayude.</li>
+      <li><code>ngOnInit</code>: el lugar correcto para cargar datos o iniciar lógica (no en el constructor).</li>
+      <li><code>ngOnDestroy</code>: <strong>siempre</strong> limpia timers e suscripciones aquí para evitar memory leaks.</li>
+      <li><code>ngOnChanges</code>: recibe un objeto <code>SimpleChanges</code> con el valor anterior y el nuevo.</li>
+      <li>En Angular moderno también puedes usar <code>takeUntilDestroyed()</code> para limpiar Observables automáticamente.</li>
+    </ul>
+  </section>
+
+</div>

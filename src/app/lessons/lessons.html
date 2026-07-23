@@ -1,0 +1,50 @@
+<div class="lessons-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.sidebar--collapsed]="!sidebarOpen()">
+
+    <div class="sidebar-header">
+      <span class="text-lg">📚</span>
+      @if (sidebarOpen()) {
+        <span class="sidebar-header-text">Lecciones</span>
+      }
+      <button class="toggle-btn ml-auto" (click)="toggleSidebar()" [title]="sidebarOpen() ? 'Colapsar' : 'Expandir'">
+        {{ sidebarOpen() ? '◀' : '▶' }}
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      @for (section of navSections; track section.unit) {
+        <div class="nav-section">
+          <div class="nav-section-header" [class]="section.colorClass">
+            <span class="nav-unit-badge" [class]="section.badgeClass">{{ section.unit }}</span>
+            @if (sidebarOpen()) {
+              <span class="nav-section-title">{{ section.title }}</span>
+            }
+          </div>
+
+          @for (lesson of section.lessons; track lesson.path) {
+            <a
+              class="nav-lesson"
+              [routerLink]="lesson.path"
+              routerLinkActive="nav-lesson--active"
+              [title]="lesson.number + ' ' + lesson.title"
+            >
+              <span class="lesson-num" [class]="section.badgeClass">{{ lesson.number }}</span>
+              @if (sidebarOpen()) {
+                <span class="lesson-label">{{ lesson.title }}</span>
+              }
+            </a>
+          }
+        </div>
+      }
+    </nav>
+
+  </aside>
+
+  <!-- Main content area -->
+  <main class="lesson-main">
+    <router-outlet />
+  </main>
+
+</div>

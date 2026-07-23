@@ -1,0 +1,99 @@
+<div class="lesson-page">
+
+  <header class="lesson-header">
+    <span class="lesson-badge badge-blue">2.3.1</span>
+    <div>
+      <h2 class="lesson-title">Decoradores</h2>
+      <p class="lesson-subtitle">&#64;Component · &#64;Injectable · &#64;Input · &#64;Output</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <h3 class="card-title">📖 ¿Qué es un Decorador?</h3>
+    <p class="theory-text">
+      Un decorador es una <strong>función especial</strong> que empieza con <code>@</code> y se aplica
+      a una clase, método o propiedad para añadirle <em>metadata</em> o comportamiento extra.
+      En Angular los usarás constantemente.
+    </p>
+    <div class="decorator-list">
+      <div class="dec-item dec-component">
+        <div class="dec-name">&#64;Component</div>
+        <div class="dec-desc">Convierte una clase en componente Angular. Define selector, template y estilos.</div>
+      </div>
+      <div class="dec-item dec-injectable">
+        <div class="dec-name">&#64;Injectable</div>
+        <div class="dec-desc">Convierte una clase en servicio inyectable por el sistema de DI de Angular.</div>
+      </div>
+      <div class="dec-item dec-input">
+        <div class="dec-name">&#64;Input</div>
+        <div class="dec-desc">Declara una propiedad que el componente padre puede pasar como dato al hijo.</div>
+      </div>
+      <div class="dec-item dec-output">
+        <div class="dec-name">&#64;Output</div>
+        <div class="dec-desc">Declara un evento que el hijo puede emitir hacia el padre con EventEmitter.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo visual @Component -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo — Anatomía de &#64;Component</h3>
+    <div class="anatomy-demo">
+      <div class="code-tabs" style="flex:1">
+        <div class="code-tab-label">Preview</div>
+        <pre class="code-block anatomy-code"><code>{{ anatomyCode() }}</code></pre>
+      </div>
+
+      <div class="anatomy-controls">
+        <label class="field-label">selector
+          <input class="demo-input" [value]="selectorDemo()" (input)="selectorDemo.set($any($event.target).value)"/>
+        </label>
+        <label class="field-label mt-3">nombre (propiedad)
+          <input class="demo-input" [value]="inputNombre()" (input)="onInputChange($any($event.target).value)"/>
+        </label>
+        <div class="usage-preview mt-3">
+          En HTML padre:
+          <code class="inline-code">&lt;{{ selectorDemo() }}&gt;&lt;/{{ selectorDemo() }}&gt;</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- @Input / @Output -->
+  <section class="card">
+    <h3 class="card-title">📝 &#64;Input y &#64;Output — Comunicación Padre ↔ Hijo</h3>
+    <div class="code-tabs">
+      <div class="code-tab-label">forma clásica (decoradores)</div>
+      <pre class="code-block"><code>{{ codeInputOutput }}</code></pre>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">forma moderna (Angular 17+ — signal-based)</div>
+      <pre class="code-block"><code>{{ codeModernInputOutput }}</code></pre>
+    </div>
+  </section>
+
+  <!-- @Component / @Injectable -->
+  <section class="card">
+    <h3 class="card-title">📝 &#64;Component vs &#64;Injectable</h3>
+    <div class="code-tabs">
+      <div class="code-tab-label">&#64;Component</div>
+      <pre class="code-block"><code>{{ codeComponent }}</code></pre>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">&#64;Injectable</div>
+      <pre class="code-block"><code>{{ codeInjectable }}</code></pre>
+    </div>
+  </section>
+
+  <section class="card key-points">
+    <h3 class="card-title">✅ Puntos Clave</h3>
+    <ul class="key-list">
+      <li>Los decoradores empiezan con <code>@</code> y se colocan inmediatamente antes de la clase.</li>
+      <li><code>&#64;Component</code> es obligatorio para que Angular reconozca un componente.</li>
+      <li><code>&#64;Injectable(&#123; providedIn: 'root' &#125;)</code> registra el servicio globalmente.</li>
+      <li><code>&#64;Input()</code> = datos que fluyen del padre al hijo. <code>&#64;Output()</code> = eventos que van del hijo al padre.</li>
+      <li>Angular 17+ introduce <code>input()</code> y <code>output()</code> como alternativas basadas en signals.</li>
+    </ul>
+  </section>
+
+</div>

@@ -1,0 +1,104 @@
+<div class="lesson-page">
+
+  <header class="lesson-header">
+    <span class="lesson-badge badge-blue">2.2.2</span>
+    <div>
+      <h2 class="lesson-title">Modificadores de Acceso</h2>
+      <p class="lesson-subtitle">public · private · protected — controlan desde dónde se puede acceder a una propiedad.</p>
+    </div>
+  </header>
+
+  <!-- Tabla de acceso -->
+  <section class="card">
+    <h3 class="card-title">📖 Tabla de Acceso</h3>
+    <div class="access-table">
+      <div class="at-header">
+        <span></span>
+        <span>Misma Clase</span>
+        <span>Clase Hija</span>
+        <span>Exterior</span>
+      </div>
+      @for (row of matrizAcceso; track row.modificador) {
+        <div class="at-row">
+          <code class="mod-badge" [class]="'mod-' + row.modificador">{{ row.modificador }}</code>
+          <span class="access-cell" [class.yes]="row.mismaClase" [class.no]="!row.mismaClase">{{ row.mismaClase ? '✅' : '❌' }}</span>
+          <span class="access-cell" [class.yes]="row.claseHija"  [class.no]="!row.claseHija">{{ row.claseHija  ? '✅' : '❌' }}</span>
+          <span class="access-cell" [class.yes]="row.externo"    [class.no]="!row.externo">{{ row.externo    ? '✅' : '❌' }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Demo: quién puede acceder -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo — ¿Desde dónde intento acceder?</h3>
+    <div class="from-selector">
+      @for (opt of [['mismaClase','Misma Clase'],['claseHija','Clase Hija'],['externo','Código Exterior']] ; track opt[0]) {
+        <button
+          class="from-btn"
+          [class.from-btn--active]="accessFrom() === opt[0]"
+          (click)="accessFrom.set($any(opt[0]))"
+        >{{ opt[1] }}</button>
+      }
+    </div>
+    <div class="access-results">
+      @for (row of matrizAcceso; track row.modificador) {
+        <div class="ar-row" [class.ar-ok]="puedeAcceder(row.modificador)" [class.ar-no]="!puedeAcceder(row.modificador)">
+          <code class="mod-badge" [class]="'mod-' + row.modificador">{{ row.modificador }}</code>
+          <span>{{ puedeAcceder(row.modificador) ? '✅ Acceso permitido' : '❌ TypeScript Error: la propiedad es ' + row.modificador }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Demo: CuentaBancaria -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo — CuentaBancaria</h3>
+    <div class="bank-demo">
+      <div class="bank-controls">
+        <div class="bank-info">
+          <span class="bank-label">titular (public)</span>
+          <span class="bank-value">{{ titular }}</span>
+        </div>
+        <div class="bank-btns">
+          <button class="btn btn-green btn-sm" (click)="depositar(100)">+ Depositar 100</button>
+          <button class="btn btn-red btn-sm" (click)="retirar(50)">- Retirar 50</button>
+          <button class="btn btn-ghost btn-sm" (click)="tryAccessPrivate()">Acceder a saldo directamente</button>
+        </div>
+        @if (intentoSaldo()) {
+          <div class="error-msg mt-3">{{ intentoSaldo() }}</div>
+        }
+      </div>
+      <div class="bank-display">
+        <div class="bank-saldo-label">Saldo (vía getSaldo())</div>
+        <div class="bank-saldo">{{ saldo() | number }}</div>
+        <div class="bank-hint">Solo accesible a través del método público</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Código -->
+  <section class="card">
+    <h3 class="card-title">📝 Código de Referencia</h3>
+    <div class="code-tabs">
+      <div class="code-tab-label">modificadores.ts</div>
+      <pre class="code-block"><code>{{ codeModificadores }}</code></pre>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">shorthand en constructor</div>
+      <pre class="code-block"><code>{{ codeShorthand }}</code></pre>
+    </div>
+  </section>
+
+  <section class="card key-points">
+    <h3 class="card-title">✅ Puntos Clave</h3>
+    <ul class="key-list">
+      <li><code>public</code>: accesible desde cualquier lugar. Es el comportamiento por defecto.</li>
+      <li><code>private</code>: solo dentro de la propia clase. Protege el estado interno.</li>
+      <li><code>protected</code>: la clase y sus clases hijas. Útil en herencia.</li>
+      <li>El shorthand en el constructor evita repetir código: <code>constructor(private x: number)</code>.</li>
+      <li>En Angular, los servicios usan <code>private</code> para el estado interno y métodos <code>public</code> para la API.</li>
+    </ul>
+  </section>
+
+</div>

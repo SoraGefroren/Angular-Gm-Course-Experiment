@@ -1,0 +1,120 @@
+<div class="lesson-page">
+
+  <header class="lesson-header">
+    <span class="lesson-badge badge-emerald">3.1.2</span>
+    <div>
+      <h2 class="lesson-title">&#64;Input y &#64;Output</h2>
+      <p class="lesson-subtitle">Comunicación Padre → Hijo con @Input. Hijo → Padre con @Output y EventEmitter.</p>
+    </div>
+  </header>
+
+  <!-- Flujo de datos -->
+  <section class="card">
+    <h3 class="card-title">📖 Flujo de Datos entre Componentes</h3>
+    <div class="flow-diagram">
+      <div class="flow-padre">
+        <div class="flow-label">Componente Padre</div>
+        <div class="flow-box padre-box">
+          <code>jugadores: Jugador[]</code>
+          <code>seleccionado: Jugador</code>
+        </div>
+      </div>
+      <div class="flow-arrows">
+        <div class="flow-arrow down-arrow">
+          <span>[jugador]="j"</span>
+          <span class="arrow-dir">↓ @Input</span>
+          <small>datos fluyen hacia el hijo</small>
+        </div>
+        <div class="flow-arrow up-arrow">
+          <span>(jugadorSeleccionado)</span>
+          <span class="arrow-dir">↑ @Output</span>
+          <small>eventos fluyen hacia el padre</small>
+        </div>
+      </div>
+      <div class="flow-hijo">
+        <div class="flow-label">Componente Hijo (TarjetaJugador)</div>
+        <div class="flow-box hijo-box">
+          <code>&#64;Input() jugador</code>
+          <code>&#64;Output() jugadorSeleccionado</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo interactivo -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo — Padre &lt;→ Hijo en Tiempo Real</h3>
+
+    <!-- Añadir jugador -->
+    <div class="add-row mb-4">
+      <input class="demo-input" style="max-width:200px" placeholder="Nombre nuevo jugador..." [value]="nuevoNombre()" (input)="nuevoNombre.set($any($event.target).value)" (keydown.enter)="agregarJugador()"/>
+      <button class="btn btn-blue btn-sm" (click)="agregarJugador()">+ Añadir jugador</button>
+    </div>
+
+    <!-- Tarjetas hijas -->
+    <div class="cards-grid">
+      @for (j of jugadores(); track j.nombre) {
+        <app-tarjeta-jugador
+          [jugador]="j"
+          [seleccionado]="jugadorSeleccionado()?.nombre === j.nombre"
+          (jugadorSeleccionado)="onJugadorSeleccionado($event)"
+          (jugadorEliminado)="onJugadorEliminado($event)"
+        />
+      }
+      @empty {
+        <div class="empty-state">No hay jugadores — añade uno arriba</div>
+      }
+    </div>
+
+    <!-- Estado del padre -->
+    <div class="parent-state mt-4">
+      <div class="ps-title">Estado del Componente Padre:</div>
+      <div class="ps-row">jugadorSeleccionado:
+        <strong>{{ jugadorSeleccionado()?.nombre ?? 'null' }}</strong>
+      </div>
+      <div class="ps-row">jugadores.length: <strong>{{ jugadores().length }}</strong></div>
+    </div>
+
+    <!-- Log -->
+    <div class="code-tabs mt-4">
+      <div class="code-tab-label">Log de &#64;Input / &#64;Output</div>
+      <div class="output-log">
+        @if (log().length === 0) {
+          <span class="output-empty">Haz clic en las tarjetas para ver el flujo de datos...</span>
+        }
+        @for (entry of log(); track $index) {
+          <div [class.log-event]="entry.startsWith('↑')" [class.log-lifecycle]="entry.startsWith('↓')">{{ entry }}</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Código -->
+  <section class="card">
+    <h3 class="card-title">📝 Código de Referencia</h3>
+    <div class="code-tabs">
+      <div class="code-tab-label">hijo — tarjeta-jugador.ts (signal-based)</div>
+      <pre class="code-block"><code>{{ codeHijo }}</code></pre>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">padre — input-output.ts</div>
+      <pre class="code-block"><code>{{ codePadre }}</code></pre>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">padre — input-output.html</div>
+      <pre class="code-block"><code>{{ codeTemplate }}</code></pre>
+    </div>
+  </section>
+
+  <section class="card key-points">
+    <h3 class="card-title">✅ Puntos Clave</h3>
+    <ul class="key-list">
+      <li><code>[propiedad]="valor"</code> en el padre → <code>&#64;Input() propiedad</code> en el hijo.</li>
+      <li><code>(evento)="handler($event)"</code> en el padre ← <code>&#64;Output() evento = new EventEmitter()</code> en el hijo.</li>
+      <li>Angular 17+ ofrece <code>input()</code> y <code>output()</code> basados en signals — más modernos.</li>
+      <li>El <strong>padre controla los datos</strong>. El hijo solo los muestra y emite eventos cuando el usuario actúa.</li>
+      <li><code>input.required&lt;T&gt;()</code> hace que el <code>&#64;Input</code> sea obligatorio — Angular avisa si falta.</li>
+    </ul>
+  </section>
+
+</div>

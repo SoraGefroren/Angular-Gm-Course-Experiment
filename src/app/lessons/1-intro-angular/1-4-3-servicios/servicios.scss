@@ -1,0 +1,107 @@
+@use '../../shared-lesson' as *;
+
+/* ── Service diagram ─────────────────────────────────── */
+.service-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.comp-box {
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-size: 0.8rem;
+  color: #a5b4fc;
+  width: 220px;
+  text-align: center;
+}
+
+.arrow-down {
+  font-size: 0.75rem;
+  color: #475569;
+  letter-spacing: 0.05em;
+}
+
+.service-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 2px solid rgba(245, 158, 11, 0.4);
+  border-radius: 10px;
+  padding: 12px 24px;
+  width: 260px;
+  justify-content: center;
+
+  .service-icon { font-size: 1.4rem; }
+  strong { display: block; color: #fbbf24; font-size: 0.88rem; }
+  small { color: #64748b; font-size: 0.7rem; }
+}
+
+/* ── Panels grid ─────────────────────────────────────── */
+.panels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.panel {
+  border-radius: 10px;
+  padding: 14px;
+  border: 1px solid;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.panel-header {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.panel-score {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-family: monospace;
+  line-height: 1;
+}
+
+.panel-level {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.panel-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.panel-blue {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.25);
+  .panel-header { color: #60a5fa; }
+  .panel-score  { color: #93c5fd; }
+}
+
+.panel-amber {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.25);
+  .panel-header { color: #fbbf24; }
+  .panel-score  { color: #fde68a; }
+}
+
+.panel-emerald {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.25);
+  .panel-header { color: #34d399; }
+  .panel-score  { color: #6ee7b7; }
+}

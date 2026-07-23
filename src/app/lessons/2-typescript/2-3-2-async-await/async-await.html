@@ -1,0 +1,103 @@
+<div class="lesson-page">
+
+  <header class="lesson-header">
+    <span class="lesson-badge badge-blue">2.3.2</span>
+    <div>
+      <h2 class="lesson-title">Async/Await y Promises</h2>
+      <p class="lesson-subtitle">La forma moderna de manejar operaciones que toman tiempo.</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <h3 class="card-title">📖 El Problema de la Asincronía</h3>
+    <p class="theory-text">
+      Algunas operaciones tardan tiempo: llamadas a API, leer archivos, temporizadores.
+      JavaScript es de un solo hilo — si "esperamos" de forma bloqueante, la UI se congela.
+      Las <strong>Promesas</strong> y <strong>async/await</strong> resuelven esto elegantemente.
+    </p>
+    <div class="compare-async">
+      <div class="async-col col-bad">
+        <div class="async-header">😵 Con .then() encadenados</div>
+        <pre class="code-block small-code"><code>{{ codePromise }}</code></pre>
+      </div>
+      <div class="async-col col-good">
+        <div class="async-header">😊 Con async/await</div>
+        <pre class="code-block small-code"><code>{{ codeAsyncAwait }}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo interactivo -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo — Carga Asíncrona de Datos del Juego</h3>
+    <p class="theory-text">Simula una llamada a servidor que tarda 1.5 segundos:</p>
+
+    <div class="async-demo">
+      <div class="async-controls">
+        <label class="toggle-label mb-3">
+          <input type="checkbox" [checked]="forzarError()" (change)="forzarError.set(!forzarError())"/>
+          Simular error de red
+        </label>
+        <div class="async-btns">
+          <button class="btn btn-blue" (click)="cargarDatos()" [disabled]="estado() === 'loading'">
+            @if (estado() === 'loading') { ⏳ Cargando... }
+            @else { 🔄 Cargar Datos del Juego }
+          </button>
+          <button class="btn btn-ghost btn-sm" (click)="reset()">Reset</button>
+        </div>
+      </div>
+
+      <div class="async-result">
+        @switch (estado()) {
+          @case ('idle') {
+            <div class="state-idle">Haz clic en "Cargar Datos" para iniciar</div>
+          }
+          @case ('loading') {
+            <div class="state-loading">
+              <div class="spinner"></div>
+              <span>Esperando respuesta del servidor...</span>
+            </div>
+          }
+          @case ('success') {
+            <div class="state-success">
+              <div class="success-title">✅ ¡Datos cargados!</div>
+              <div class="data-row">Nivel: <strong>{{ datosJuego()?.nivel }}</strong></div>
+              <div class="data-row">Puntuación: <strong>{{ datosJuego()?.puntuacion | number }}</strong></div>
+            </div>
+          }
+          @case ('error') {
+            <div class="state-error">
+              <div class="error-title">❌ Error</div>
+              <div>{{ error() }}</div>
+            </div>
+          }
+        }
+      </div>
+    </div>
+
+    <!-- Log de ejecución -->
+    <div class="code-tabs mt-4">
+      <div class="code-tab-label">Flujo de ejecución (async/await)</div>
+      <div class="output-log">
+        @if (log().length === 0) {
+          <span class="output-empty">Haz clic en "Cargar Datos" para ver el flujo...</span>
+        }
+        @for (entry of log(); track $index) {
+          <div [class.log-lifecycle]="entry.startsWith('await')" [class.log-event]="entry.startsWith('✅')" [class.log-error]="entry.startsWith('❌')">{{ $index + 1 }}. {{ entry }}</div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="card key-points">
+    <h3 class="card-title">✅ Puntos Clave</h3>
+    <ul class="key-list">
+      <li>Una <strong>Promise</strong> representa un valor que estará disponible en el futuro (pending → resolved/rejected).</li>
+      <li><code>async</code> convierte una función en asíncrona. Siempre devuelve una Promise.</li>
+      <li><code>await</code> "pausa" la función hasta que la Promise se resuelva, sin bloquear el hilo.</li>
+      <li><code>try/catch/finally</code> maneja los errores de forma limpia con async/await.</li>
+      <li>En Angular, los servicios HTTP devuelven Observables (RxJS), pero <code>firstValueFrom()</code> convierte uno a Promise.</li>
+    </ul>
+  </section>
+
+</div>

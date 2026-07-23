@@ -1,0 +1,154 @@
+@use '../../shared-lesson' as *;
+
+.binding-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.binding-card {
+  border-radius: 8px;
+  padding: 12px;
+  border: 1px solid;
+  font-size: 0.78rem;
+}
+
+.bc-header {
+  font-weight: 700;
+  margin-bottom: 4px;
+  code { @extend .inline-code; }
+}
+
+.bc-desc { color: #64748b; margin-bottom: 6px; }
+
+.bc-example {
+  display: block;
+  font-family: monospace;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.bc-interpolation {
+  background: rgba(245, 158, 11, 0.07);
+  border-color: rgba(245, 158, 11, 0.25);
+  .bc-header { color: #fbbf24; }
+  .bc-example { background: rgba(245, 158, 11, 0.1); color: #fde68a; }
+}
+.bc-property {
+  background: rgba(99, 102, 241, 0.07);
+  border-color: rgba(99, 102, 241, 0.25);
+  .bc-header { color: #a5b4fc; }
+  .bc-example { background: rgba(99, 102, 241, 0.1); color: #c7d2fe; }
+}
+.bc-event {
+  background: rgba(16, 185, 129, 0.07);
+  border-color: rgba(16, 185, 129, 0.25);
+  .bc-header { color: #34d399; }
+  .bc-example { background: rgba(16, 185, 129, 0.1); color: #6ee7b7; }
+}
+.bc-twoway {
+  background: rgba(239, 68, 68, 0.07);
+  border-color: rgba(239, 68, 68, 0.25);
+  .bc-header { color: #f87171; }
+  .bc-example { background: rgba(239, 68, 68, 0.1); color: #fca5a5; }
+}
+
+/* ── Demo row layout ─────────────────────────────────── */
+.demo-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.demo-output {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1e293b;
+  border: 1px dashed #334155;
+  border-radius: 10px;
+  padding: 16px;
+  min-height: 100px;
+
+  &.flex-col {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ── Screen mock ─────────────────────────────────────── */
+.screen-mock {
+  text-align: center;
+  width: 100%;
+}
+
+.game-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fbbf24;
+  margin: 0 0 4px;
+}
+
+.game-score {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin: 0 0 2px;
+}
+
+.game-calc {
+  font-size: 0.78rem;
+  color: #60a5fa;
+  margin: 0;
+}
+
+/* ── Property binding demo ───────────────────────────── */
+.demo-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  object-fit: cover;
+}
+
+/* ── Event binding demo ──────────────────────────────── */
+.nave-hover {
+  background: #1e293b;
+  border: 1px dashed #334155;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  color: #94a3b8;
+  cursor: default;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover {
+    background: rgba(16, 185, 129, 0.1);
+    color: #34d399;
+  }
+}
+
+.event-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; }
+.stat-value { font-size: 1.4rem; font-weight: 700; color: #fbbf24; font-family: monospace; }
+.stat-event { font-size: 0.8rem; color: #34d399; font-family: monospace; }
+
+/* ── Two-way demo ────────────────────────────────────── */
+.greeting {
+  font-size: 1rem;
+  color: #e2e8f0;
+  margin: 0 0 6px;
+  strong { color: #a5b4fc; }
+}
+
+.hint-text {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin: 0;
+}

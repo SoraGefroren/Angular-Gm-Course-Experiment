@@ -1,0 +1,134 @@
+@use '../../shared-lesson' as *;
+
+/* ── Access table ────────────────────────────────────── */
+.access-table {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #1e293b;
+}
+
+.at-header, .at-row {
+  display: grid;
+  grid-template-columns: 110px repeat(3, 1fr);
+  gap: 1px;
+}
+
+.at-header {
+  background: #1e293b;
+  padding: 8px 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  > span { padding: 0 6px; text-align: center; }
+}
+
+.at-row {
+  border-top: 1px solid #1e293b;
+  padding: 8px 12px;
+  align-items: center;
+}
+
+.access-cell {
+  text-align: center;
+  font-size: 0.9rem;
+  &.yes { color: #34d399; }
+  &.no  { color: #f87171; }
+}
+
+.mod-badge {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+
+  &.mod-public    { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+  &.mod-protected { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+  &.mod-private   { background: rgba(239, 68, 68, 0.15);  color: #f87171; }
+}
+
+/* ── From selector ───────────────────────────────────── */
+.from-selector {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.from-btn {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.15s;
+
+  &:hover { background: #334155; }
+  &--active { background: rgba(245, 158, 11, 0.1); border-color: #f59e0b; color: #fbbf24; }
+}
+
+.access-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  border: 1px solid;
+
+  &.ar-ok { background: rgba(16, 185, 129, 0.07); border-color: rgba(16, 185, 129, 0.2); color: #34d399; }
+  &.ar-no { background: rgba(239, 68, 68, 0.07);  border-color: rgba(239, 68, 68, 0.2);  color: #f87171; }
+}
+
+/* ── Bank demo ───────────────────────────────────────── */
+.bank-demo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: start;
+}
+
+.bank-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+}
+
+.bank-label { color: #64748b; }
+.bank-value { color: #34d399; font-weight: 700; font-family: monospace; }
+
+.bank-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.bank-display {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 16px 20px;
+  text-align: center;
+  min-width: 160px;
+}
+
+.bank-saldo-label { font-size: 0.68rem; color: #475569; text-transform: uppercase; margin-bottom: 4px; }
+.bank-saldo { font-size: 1.8rem; font-weight: 700; font-family: monospace; color: #34d399; }
+.bank-hint { font-size: 0.68rem; color: #475569; margin-top: 6px; }
+
+.error-msg {
+  font-size: 0.78rem;
+  color: #f87171;
+  padding: 8px 12px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 6px;
+}

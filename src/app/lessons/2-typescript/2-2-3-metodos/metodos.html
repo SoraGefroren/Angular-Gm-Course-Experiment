@@ -1,0 +1,96 @@
+<div class="lesson-page">
+
+  <header class="lesson-header">
+    <span class="lesson-badge badge-blue">2.2.3</span>
+    <div>
+      <h2 class="lesson-title">Métodos y Propiedades</h2>
+      <p class="lesson-subtitle">Getters, Setters y métodos estáticos en TypeScript.</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <h3 class="card-title">📖 Conceptos</h3>
+    <div class="concepts-grid">
+      <div class="concept-box">
+        <div class="concept-title">get puntuacion()</div>
+        <p class="concept-desc">Permite leer una propiedad privada como si fuera pública. Se llama sin paréntesis: <code>score.puntuacion</code></p>
+      </div>
+      <div class="concept-box">
+        <div class="concept-title">set puntuacion(val)</div>
+        <p class="concept-desc">Intercepta la asignación para añadir validación. Se usa como: <code>score.puntuacion = 500</code></p>
+      </div>
+      <div class="concept-box">
+        <div class="concept-title">static calcularBonus()</div>
+        <p class="concept-desc">Método de la clase, no de la instancia. Se llama como: <code>ScoreManager.calcularBonus()</code></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo ScoreManager -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo — ScoreManager</h3>
+    <div class="score-demo">
+      <div class="score-controls">
+        <label class="field-label">
+          Valor a asignar via setter
+          <div class="input-row">
+            <input class="demo-input" type="number" [value]="puntosInput()" (input)="puntosInput.set(+$any($event.target).value)"/>
+            <button class="btn btn-blue btn-sm" (click)="useSetter(puntosInput())">Asignar</button>
+          </div>
+        </label>
+        <div class="hint-text mt-3">Prueba con un número negativo — el setter lo rechazará.</div>
+        @if (setError()) {
+          <div class="error-msg mt-3">{{ setError() }}</div>
+        }
+
+        <div class="static-demo mt-4">
+          <div class="field-label">Método estático <code>calcularBonus(base, multiplicador)</code></div>
+          <div class="input-row">
+            <input class="demo-input" type="number" style="width:80px" [value]="bonusBase()" (input)="bonusBase.set(+$any($event.target).value)" placeholder="base"/>
+            <span class="op-sym">×</span>
+            <input class="demo-input" type="number" style="width:60px" [value]="bonusMulti()" (input)="bonusMulti.set(+$any($event.target).value)" placeholder="multi"/>
+            <span class="op-sym">= {{ bonusResult }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="score-display">
+        <div class="sd-label">score.puntuacion (getter)</div>
+        <div class="sd-value">{{ manager.puntuacion }}</div>
+        <div class="sd-hint">Leer la propiedad llama automáticamente al getter</div>
+
+        <!-- Log -->
+        <div class="code-tabs mt-4">
+          <div class="code-tab-label">Log</div>
+          <div class="output-log">
+            @if (log().length === 0) {
+              <span class="output-empty">Asigna un valor para ver el getter/setter en acción...</span>
+            }
+            @for (entry of log(); track $index) {
+              <div>▶ {{ entry }}</div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 class="card-title">📝 Código de Referencia</h3>
+    <div class="code-tabs">
+      <div class="code-tab-label">score-manager.ts</div>
+      <pre class="code-block"><code>{{ codeScoreManager }}</code></pre>
+    </div>
+  </section>
+
+  <section class="card key-points">
+    <h3 class="card-title">✅ Puntos Clave</h3>
+    <ul class="key-list">
+      <li><code>get propiedad()</code> permite leer una propiedad privada con validación/transformación.</li>
+      <li><code>set propiedad(val)</code> intercepta la asignación para aplicar validaciones.</li>
+      <li>Los métodos <strong>estáticos</strong> pertenecen a la clase, no a las instancias.</li>
+      <li>Convención: usar <code>_</code> como prefijo para propiedades privadas (<code>_puntuacion</code>).</li>
+    </ul>
+  </section>
+
+</div>

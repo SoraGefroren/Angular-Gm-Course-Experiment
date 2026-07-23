@@ -1,0 +1,93 @@
+@use '../../shared-lesson' as *;
+
+/* ── Hooks timeline ──────────────────────────────────── */
+.hooks-timeline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.hook-item {
+  display: grid;
+  grid-template-columns: 140px 1fr 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid;
+  width: 100%;
+  font-size: 0.8rem;
+}
+
+.hook-badge {
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.hook-when { color: #94a3b8; }
+.hook-use  { color: #64748b; font-size: 0.75rem; }
+
+.hook-changes { background: rgba(245, 158, 11, 0.07); border-color: rgba(245, 158, 11, 0.2); .hook-badge { color: #fbbf24; } }
+.hook-init    { background: rgba(16, 185, 129, 0.07); border-color: rgba(16, 185, 129, 0.2); .hook-badge { color: #34d399; } }
+.hook-destroy { background: rgba(239, 68, 68, 0.07);  border-color: rgba(239, 68, 68, 0.2);  .hook-badge { color: #f87171; } }
+
+.hook-arrow {
+  font-size: 0.72rem;
+  color: #475569;
+  padding: 4px 14px;
+  align-self: flex-start;
+}
+
+/* ── Lifecycle demo ──────────────────────────────────── */
+.lifecycle-demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.lc-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lc-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.field-label-text {
+  font-size: 0.75rem;
+  color: #64748b;
+  code { @extend .inline-code; }
+}
+
+.dur-btns { display: flex; gap: 4px; }
+
+.lc-preview {
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.no-component {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: #1e293b;
+  border: 1px dashed #334155;
+  border-radius: 10px;
+  padding: 20px;
+  width: 100%;
+  text-align: center;
+  font-size: 1.4rem;
+  color: #334155;
+  small { font-size: 0.72rem; color: #475569; }
+}

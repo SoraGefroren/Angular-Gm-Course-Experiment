@@ -1,0 +1,99 @@
+@use '../../shared-lesson' as *;
+
+/* ── Tres partes del componente ─────────────────────── */
+.three-parts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.part {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.78rem;
+  border: 1px solid;
+
+  .part-icon { font-size: 1.4rem; }
+  strong { color: #e2e8f0; }
+  small { color: #64748b; font-size: 0.7rem; }
+
+  &.part-template { background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.2); }
+  &.part-styles   { background: rgba(167, 139, 250, 0.08); border-color: rgba(167, 139, 250, 0.2); }
+  &.part-logic    { background: rgba(59, 130, 246, 0.08); border-color: rgba(59, 130, 246, 0.2); }
+}
+
+/* ── Demo grid ───────────────────────────────────────── */
+.demo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.demo-controls {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Component preview ───────────────────────────────── */
+.component-preview {
+  background: #1e293b;
+  border: 1px dashed #334155;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.preview-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #475569;
+  margin-bottom: 10px;
+}
+
+.mini-component {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.mini-header {
+  background: #1e293b;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid #334155;
+}
+
+.mini-body {
+  padding: 12px;
+}
+
+.mini-title {
+  font-size: 0.9rem;
+  color: #fbbf24;
+  margin: 0 0 4px;
+}
+
+.mini-text {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.usage-tag {
+  margin-top: 10px;
+  font-size: 0.72rem;
+  color: #64748b;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

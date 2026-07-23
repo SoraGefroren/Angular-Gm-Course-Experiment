@@ -1,0 +1,183 @@
+@use '../../shared-lesson' as *;
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.compare-col {
+  border-radius: 10px;
+  padding: 14px;
+  border: 1px solid;
+}
+
+.compare-header {
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.compare-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.76rem;
+  color: #94a3b8;
+  code { @extend .inline-code; }
+}
+
+.compare-usage {
+  display: block;
+  font-family: monospace;
+  font-size: 0.72rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.col-type {
+  background: rgba(245, 158, 11, 0.07);
+  border-color: rgba(245, 158, 11, 0.25);
+  .compare-header { color: #fbbf24; }
+  .compare-usage { background: rgba(245, 158, 11, 0.1); color: #fde68a; }
+}
+
+.col-interface {
+  background: rgba(99, 102, 241, 0.07);
+  border-color: rgba(99, 102, 241, 0.25);
+  .compare-header { color: #a5b4fc; }
+  .compare-usage { background: rgba(99, 102, 241, 0.1); color: #c7d2fe; }
+}
+
+/* ── Estado demo ─────────────────────────────────────── */
+.estado-demo {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.estado-btn {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  cursor: pointer;
+  font-family: monospace;
+  transition: all 0.15s;
+
+  &:hover { background: #334155; color: #e2e8f0; }
+  &--active { background: rgba(245, 158, 11, 0.15); border-color: #f59e0b; color: #fbbf24; }
+}
+
+.estado-display {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  strong { color: #fbbf24; font-family: monospace; }
+}
+
+.estado-emoji { margin-left: 8px; }
+
+/* ── Jugador demo ────────────────────────────────────── */
+.jugador-demo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: start;
+}
+
+.field-label-text {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.move-btns { margin-top: 4px; }
+
+.dpad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.dpad-row { display: flex; gap: 4px; }
+
+.jugador-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 14px;
+  min-width: 150px;
+}
+
+.jc-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #a5b4fc;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.jc-stat {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: #64748b;
+  padding: 3px 0;
+  border-bottom: 1px solid #0f172a;
+}
+
+.jc-val { color: #fbbf24; font-family: monospace; }
+
+/* ── Enemies ─────────────────────────────────────────── */
+.enemies-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.enemy-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.ec-name { font-weight: 700; color: #f87171; margin-bottom: 8px; font-size: 0.88rem; }
+
+.ec-props { display: flex; flex-direction: column; gap: 5px; }
+
+.ec-prop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.ec-tag {
+  display: inline-flex;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  flex-shrink: 0;
+}
+
+.own-tag {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.25);
+}

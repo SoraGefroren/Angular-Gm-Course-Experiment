@@ -1,0 +1,126 @@
+<div class="lesson-page">
+
+  <!-- Header -->
+  <header class="lesson-header">
+    <span class="lesson-badge badge-amber">1.4.1</span>
+    <div>
+      <h2 class="lesson-title">Componentes Standalone</h2>
+      <p class="lesson-subtitle">La unidad fundamental de toda aplicación Angular.</p>
+    </div>
+  </header>
+
+  <!-- Teoría -->
+  <section class="card">
+    <h3 class="card-title">📖 ¿Qué es un Componente?</h3>
+    <p class="theory-text">
+      Un <strong>componente</strong> es una pieza de UI independiente y reutilizable que combina
+      tres cosas en un solo lugar:
+    </p>
+    <div class="three-parts">
+      <div class="part part-template">
+        <span class="part-icon">🖼️</span>
+        <strong>Template (HTML)</strong>
+        <small>Cómo se ve</small>
+      </div>
+      <div class="part part-styles">
+        <span class="part-icon">🎨</span>
+        <strong>Estilos (CSS/SCSS)</strong>
+        <small>Cómo luce</small>
+      </div>
+      <div class="part part-logic">
+        <span class="part-icon">⚙️</span>
+        <strong>Lógica (TypeScript)</strong>
+        <small>Cómo se comporta</small>
+      </div>
+    </div>
+    <div class="info-box">
+      <span class="info-icon">💡</span>
+      <p>
+        <strong>Standalone</strong> (Angular 14+): Los componentes ya no necesitan estar declarados
+        en un NgModule. Son autónomos — se importan directamente donde se necesitan.
+        En Angular 17+ es el modo <em>por defecto</em>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Demo interactivo -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo Interactivo — Anatomía de un Componente</h3>
+    <p class="theory-text mb-4">Edita los campos y observa cómo cambia el componente simulado:</p>
+
+    <div class="demo-grid">
+      <!-- Controles -->
+      <div class="demo-controls">
+        <label class="field-label">
+          Selector (etiqueta HTML)
+          <input
+            class="demo-input"
+            type="text"
+            [value]="selectorValue()"
+            (input)="updateSelector($event)"
+            placeholder="app-mi-componente"
+          />
+        </label>
+        <label class="field-label">
+          Título del componente
+          <input
+            class="demo-input"
+            type="text"
+            [value]="titleValue()"
+            (input)="updateTitle($event)"
+            placeholder="Mi Componente"
+          />
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" [checked]="showDecorator()" (change)="showDecorator.set(!showDecorator())"/>
+          Mostrar decorador <code>&#64;Component</code>
+        </label>
+      </div>
+
+      <!-- Vista previa del componente generado -->
+      <div class="component-preview">
+        <div class="preview-label">Vista previa del componente</div>
+        <div class="mini-component">
+          <div class="mini-header">
+            <span class="chip">{{ selectorValue() }}</span>
+          </div>
+          <div class="mini-body">
+            <h4 class="mini-title">{{ titleValue() }}</h4>
+            <p class="mini-text">¡Soy un componente Angular!</p>
+          </div>
+        </div>
+
+        <div class="usage-tag">
+          Usado en HTML como:
+          <code class="inline-code">&lt;{{ selectorValue() }}&gt;&lt;/{{ selectorValue() }}&gt;</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Código -->
+  <section class="card">
+    <h3 class="card-title">📝 Código de Referencia</h3>
+    <div class="code-tabs">
+      <div class="code-tab-label">componente.ts</div>
+      <pre class="code-block"><code>{{ partsCode }}</code></pre>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">En el template padre</div>
+      <pre class="code-block"><code>{{ usageCode }}</code></pre>
+    </div>
+  </section>
+
+  <!-- Puntos clave -->
+  <section class="card key-points">
+    <h3 class="card-title">✅ Puntos Clave</h3>
+    <ul class="key-list">
+      <li>El decorador <code>&#64;Component</code> convierte una clase TypeScript en un componente Angular.</li>
+      <li><code>selector</code> define la etiqueta HTML con la que se usa el componente.</li>
+      <li><code>template</code> / <code>templateUrl</code> define el HTML del componente.</li>
+      <li><code>styles</code> / <code>styleUrl</code> define estilos encapsulados (no afectan otros componentes).</li>
+      <li>Las propiedades de la clase son accesibles desde el template via <code>{{ '{{ }}' }}</code>.</li>
+    </ul>
+  </section>
+
+</div>

@@ -1,0 +1,102 @@
+@use '../../shared-lesson' as *;
+
+/* ── ViewChild concept steps ─────────────────────────── */
+.vc-concept {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.vc-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #1e293b;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.vc-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #34d399;
+  flex-shrink: 0;
+}
+
+.vc-text {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  line-height: 1.6;
+  strong { color: #e2e8f0; }
+}
+
+.vc-code {
+  display: block;
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: #a5b4fc;
+  background: #0f172a;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-top: 4px;
+}
+
+/* ── Demo blocks ─────────────────────────────────────── */
+.vc-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.vc-demo-block {
+  background: #1e293b;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.vc-demo-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 10px;
+  code { @extend .inline-code; }
+}
+
+.vc-demo-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.vc-result {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  .vc-label { color: #64748b; }
+  strong { color: #fbbf24; font-family: monospace; }
+}
+
+/* ── Canvas ──────────────────────────────────────────── */
+.demo-canvas {
+  display: block;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  margin-bottom: 10px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.canvas-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
