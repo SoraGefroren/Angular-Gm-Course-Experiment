@@ -1,0 +1,111 @@
+@use '../../shared-lesson' as *;
+
+/* ── Layout ──────────────────────────────────────────── */
+.demo-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.demo-output {
+  background: #1e293b;
+  border: 1px dashed #334155;
+  border-radius: 10px;
+  padding: 14px;
+  min-height: 150px;
+}
+
+/* ── Range / toggles ─────────────────────────────────── */
+.range-input { display: block; width: 100%; accent-color: #f59e0b; }
+.toggle-group { display: flex; flex-direction: column; gap: 4px; }
+.estado-btns { display: flex; gap: 4px; flex-wrap: wrap; }
+.mt-1 { margin-top: 4px; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+
+/* ── Player HUD card ─────────────────────────────────── */
+.player-hud {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  transition: all 0.25s ease;
+
+  /* States via NgClass */
+  &.hud-activo   { border-color: rgba(16, 185, 129, 0.3); }
+  &.hud-escudo   { box-shadow: 0 0 12px rgba(59, 130, 246, 0.3); }
+  &.hud-boost    { box-shadow: 0 0 12px rgba(234, 179, 8, 0.35), 0 0 0 1px rgba(234,179,8,0.2); }
+  &.hud-peligro  { animation: pulse-danger 0.7s ease-in-out infinite; border-color: rgba(239,68,68,0.4) !important; }
+  &.hud-game-over {
+    opacity: 0.5;
+    filter: grayscale(1);
+  }
+}
+
+@keyframes pulse-danger {
+  0%, 100% { background: #0f172a; }
+  50%       { background: rgba(239, 68, 68, 0.06); }
+}
+
+.hud-avatar { font-size: 2rem; }
+
+.hud-info { flex: 1; }
+.hud-nombre { font-size: 0.85rem; font-weight: 700; color: #f1f5f9; }
+.hud-estado { font-size: 0.7rem; color: #64748b; }
+.hud-nivel  { font-size: 0.68rem; color: #64748b; margin-top: 2px; }
+
+/* HP Bar */
+.hp-bar-bg {
+  height: 8px;
+  background: #1e293b;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+.hp-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.2s ease, background 0.3s;
+  &.hp-full    { background: #10b981; }
+  &.hp-medio   { background: #f59e0b; }
+  &.hp-bajo    { background: #ef4444; }
+  &.hp-critico { background: #dc2626; animation: blink 0.5s ease-in-out infinite; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+.hud-badges { display: flex; flex-direction: column; gap: 4px; }
+.hud-badge  { font-size: 1.2rem; }
+.badge-escudo { }
+.badge-boost  { }
+
+/* ── Clases activas tags ──────────────────────────────── */
+.clases-activas { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.clases-label { font-size: 0.7rem; color: #475569; margin-right: 4px; }
+
+/* ── NgStyle demo ────────────────────────────────────── */
+.nave-ngstyle {
+  font-size: 1.4rem;
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid #334155;
+  text-align: center;
+}
+
+.estilos-label {
+  font-family: 'Courier New', monospace;
+  font-size: 0.68rem;
+  color: #475569;
+  text-align: center;
+  line-height: 1.8;
+  code { color: #60a5fa; }
+}

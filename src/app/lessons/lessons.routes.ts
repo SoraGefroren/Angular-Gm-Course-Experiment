@@ -101,6 +101,41 @@ export const LESSONS_ROUTES: Routes = [
           import('./3-componentes/3-1-3-viewchild/viewchild')
             .then(m => m.ViewChildComponent),
       },
+      {
+        path: '3-2-1',
+        title: '3.2.1 · Templates Avanzados',
+        loadComponent: () =>
+          import('./3-componentes/3-2-1-templates-avanzados/templates-avanzados')
+            .then(m => m.TemplatesAvanzadosComponent),
+      },
+      {
+        path: '3-3-1',
+        title: '3.3.1 · Directivas Estructurales',
+        loadComponent: () =>
+          import('./3-componentes/3-3-1-directivas-estructurales/directivas-estructurales')
+            .then(m => m.DirectivasEstructuralesComponent),
+      },
+      {
+        path: '3-3-2',
+        title: '3.3.2 · Directivas de Atributo',
+        loadComponent: () =>
+          import('./3-componentes/3-3-2-directivas-atributo/directivas-atributo')
+            .then(m => m.DirectivasAtributoComponent),
+      },
+      {
+        path: '3-3-3',
+        title: '3.3.3 · Directivas Personalizadas',
+        loadComponent: () =>
+          import('./3-componentes/3-3-3-directivas-personalizadas/directivas-personalizadas')
+            .then(m => m.DirectivasPersonalizadasComponent),
+      },
+      {
+        path: '3-4-1',
+        title: '3.4.1 · Pipes',
+        loadComponent: () =>
+          import('./3-componentes/3-4-1-pipes/pipes')
+            .then(m => m.PipesComponent),
+      },
     ],
   },
 ];

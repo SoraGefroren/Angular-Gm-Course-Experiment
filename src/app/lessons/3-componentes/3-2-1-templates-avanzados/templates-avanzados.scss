@@ -1,0 +1,155 @@
+@use '../../shared-lesson' as *;
+
+/* ── Property Binding grid ───────────────────────────── */
+.pb-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.pb-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 12px;
+  background: #1e293b;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  code { @extend .inline-code; }
+  span { color: #64748b; }
+}
+
+/* ── Demo layout ─────────────────────────────────────── */
+.demo-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.demo-output {
+  background: #1e293b;
+  border: 1px dashed #334155;
+  border-radius: 10px;
+  padding: 14px;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.flex-col {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 180px;
+  }
+}
+
+/* ── HUD preview ─────────────────────────────────────── */
+.hud-preview { width: 100%; }
+
+.hp-label { font-size: 0.65rem; color: #475569; text-transform: uppercase; margin-bottom: 4px; }
+
+.hp-bar-bg {
+  height: 12px;
+  background: #0f172a;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+
+.hp-bar {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.2s ease, background 0.3s ease;
+
+  &.hp-saludable { background: #10b981; }
+  &.hp-herido    { background: #f59e0b; }
+  &.hp-critico   { background: #ef4444; animation: pulse-red 0.8s ease-in-out infinite; }
+}
+
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+.hp-value { font-size: 0.75rem; color: #94a3b8; text-align: right; margin-top: 2px; }
+
+.nave-preview {
+  text-align: center;
+  font-size: 1.2rem;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.3s;
+
+  &.nave-escudo {
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.6);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    background: rgba(59, 130, 246, 0.05);
+  }
+}
+
+.estado-tag {
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-top: 6px;
+  border: 1px solid;
+
+  &.tag-ok   { background: rgba(16,185,129,0.1); color: #34d399; border-color: rgba(16,185,129,0.25); }
+  &.tag-warn { background: rgba(245,158,11,0.1); color: #fbbf24; border-color: rgba(245,158,11,0.25); }
+  &.tag-crit { background: rgba(239,68,68,0.1);  color: #f87171; border-color: rgba(239,68,68,0.25); }
+}
+
+/* ── Range input ─────────────────────────────────────── */
+.range-input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  accent-color: #f59e0b;
+}
+
+/* ── Event binding demo ──────────────────────────────── */
+.nave-zone {
+  background: #1e293b;
+  border: 1px dashed #334155;
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  cursor: default;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+
+  &:hover {
+    background: rgba(16, 185, 129, 0.08);
+    border-color: rgba(16, 185, 129, 0.3);
+    color: #34d399;
+  }
+
+  small { font-size: 0.68rem; color: #475569; }
+}
+
+.log-title { font-size: 0.68rem; color: #475569; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ── Template Ref demo ───────────────────────────────── */
+.ref-demo {
+  background: #1e293b;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.ref-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.ref-result {
+  margin-top: 10px;
+  font-size: 0.75rem;
+  color: #64748b;
+  code { @extend .inline-code; }
+}

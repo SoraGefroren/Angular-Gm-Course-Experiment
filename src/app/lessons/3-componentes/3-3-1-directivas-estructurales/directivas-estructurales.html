@@ -1,0 +1,170 @@
+<div class="lesson-page">
+
+  <header class="lesson-header">
+    <span class="lesson-badge badge-emerald">3.3.1</span>
+    <div>
+      <h2 class="lesson-title">Directivas Estructurales</h2>
+      <p class="lesson-subtitle">&#64;if · &#64;for · &#64;switch — nueva sintaxis Angular 17+ vs sintaxis clásica</p>
+    </div>
+  </header>
+
+  <!-- @if demo -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo ① — <code>&#64;if</code> / <code>&#64;else if</code> / <code>&#64;else</code></h3>
+    <div class="demo-row">
+      <div class="demo-controls">
+        <p class="field-label">Vidas del jugador: <strong>{{ vidas() }}</strong></p>
+        <div class="btn-row mt-2">
+          <button class="btn btn-green btn-sm" (click)="addVida()">+ Vida</button>
+          <button class="btn btn-red btn-sm"   (click)="removeVida()">- Vida</button>
+          <button class="btn btn-amber btn-sm" (click)="vidas.set(3)">Reset</button>
+        </div>
+        <label class="toggle-label mt-4">
+          <input type="checkbox" [checked]="mostrarBonus()" (change)="mostrarBonus.set(!mostrarBonus())"/>
+          Mostrar sección bonus
+        </label>
+      </div>
+      <div class="demo-output">
+        @if (vidas() > 0) {
+          <div class="state-box state-ok">
+            <span class="state-icon">❤️</span>
+            <span>¡Sigue jugando!</span>
+            <div class="hearts mt-2">
+              @for (v of vidasArray(vidas()); track v) {
+                <span>❤️</span>
+              }
+            </div>
+          </div>
+        } @else if (vidas() === 0) {
+          <div class="state-box state-warn">
+            <span class="state-icon">💀</span>
+            <span>Game Over — sin vidas</span>
+          </div>
+        } @else {
+          <div class="state-box state-err">
+            <span class="state-icon">⚠️</span>
+            <span>Vidas negativas ({{ vidas() }})</span>
+          </div>
+        }
+        @if (mostrarBonus()) {
+          <div class="bonus-box mt-3">⭐ Sección Bonus visible — <code>&#64;if (mostrarBonus())</code></div>
+        }
+      </div>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">&#64;if — directiva estructural</div>
+      <pre class="code-block"><code>{{ codeIf }}</code></pre>
+    </div>
+  </section>
+
+  <!-- @for demo -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo ② — <code>&#64;for</code> con <code>track</code> y <code>&#64;empty</code></h3>
+    <div class="demo-row">
+      <div class="demo-controls">
+        <p class="field-label">Enemigos: <strong>{{ enemigos().length }}</strong></p>
+        <div class="btn-row mt-2">
+          <button class="btn btn-amber btn-sm" (click)="agregarEnemigo()">+ Agregar</button>
+        </div>
+        <div class="info-box mt-3" style="font-size:0.72rem">
+          <strong>Variables implícitas:</strong><br>
+          <code>$index</code> · <code>$first</code> · <code>$last</code> · <code>$even</code> · <code>$odd</code> · <code>$count</code>
+        </div>
+      </div>
+      <div class="demo-output enemy-list">
+        @for (e of enemigos(); track e.id) {
+          <div class="enemy-row" [class.enemy-jefe]="e.tipo === 'jefe'">
+            <span class="enemy-index">{{ $index + 1 }}</span>
+            <span class="enemy-icon">{{ e.tipo === 'jefe' ? '👾' : '👽' }}</span>
+            <span class="enemy-name">{{ e.nombre }}</span>
+            <span class="enemy-badges">
+              @if ($first) { <span class="chip chip-blue">$first</span> }
+              @if ($last)  { <span class="chip chip-purple">$last</span> }
+              @if (e.tipo === 'jefe') { <span class="chip chip-red">jefe</span> }
+            </span>
+            <button class="btn btn-red btn-sm" (click)="eliminarEnemigo(e.id)">✕</button>
+          </div>
+        } @empty {
+          <div class="empty-state">¡No hay enemigos! 🎉<br><small>&#64;empty se muestra cuando la lista está vacía</small></div>
+        }
+      </div>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">&#64;for — iteración con variables implícitas</div>
+      <pre class="code-block"><code>{{ codeFor }}</code></pre>
+    </div>
+  </section>
+
+  <!-- @switch demo -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo ③ — <code>&#64;switch</code> / <code>&#64;case</code> / <code>&#64;default</code></h3>
+    <div class="demo-row">
+      <div class="demo-controls">
+        <p class="field-label">Estado del juego:</p>
+        <div class="btn-col mt-2">
+          @for (estado of estados; track estado) {
+            <button
+              class="btn btn-sm"
+              [class.btn-amber]="estadoJuego() === estado"
+              [class.btn-ghost]="estadoJuego() !== estado"
+              (click)="estadoJuego.set(estado)"
+            >{{ estado }}</button>
+          }
+        </div>
+      </div>
+      <div class="demo-output">
+        @switch (estadoJuego()) {
+          @case ('menu') {
+            <div class="state-screen">
+              <div class="state-icon-lg">🎮</div>
+              <div class="state-title">MENÚ PRINCIPAL</div>
+              <div class="state-sub">Presiona START para jugar</div>
+            </div>
+          }
+          @case ('jugando') {
+            <div class="state-screen">
+              <div class="state-icon-lg pulse-anim">🚀</div>
+              <div class="state-title">EN JUEGO</div>
+              <div class="state-sub">¡Esquiva los asteroides!</div>
+            </div>
+          }
+          @case ('pausa') {
+            <div class="state-screen">
+              <div class="state-icon-lg">⏸</div>
+              <div class="state-title">PAUSA</div>
+              <div class="state-sub">Juego en pausa</div>
+            </div>
+          }
+          @case ('gameOver') {
+            <div class="state-screen">
+              <div class="state-icon-lg">💀</div>
+              <div class="state-title">GAME OVER</div>
+              <div class="state-sub">¿Volver a intentar?</div>
+            </div>
+          }
+          @default {
+            <div class="state-screen">
+              <div class="state-title">Estado desconocido</div>
+            </div>
+          }
+        }
+      </div>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">&#64;switch — ramificación múltiple</div>
+      <pre class="code-block"><code>{{ codeSwitch }}</code></pre>
+    </div>
+  </section>
+
+  <section class="card key-points">
+    <h3 class="card-title">✅ Puntos Clave</h3>
+    <ul class="key-list">
+      <li>La nueva sintaxis <code>&#64;if</code>, <code>&#64;for</code>, <code>&#64;switch</code> (Angular 17+) no requiere importar directivas — es parte del compilador.</li>
+      <li><code>&#64;for</code> requiere <strong>obligatoriamente</strong> <code>track</code> para optimizar el rendering. Usa una propiedad única como <code>track item.id</code>.</li>
+      <li><code>&#64;empty</code> dentro de <code>&#64;for</code> se muestra cuando el iterable está vacío — reemplaza la necesidad de un <code>&#64;if</code> separado.</li>
+      <li><code>$index</code>, <code>$first</code>, <code>$last</code>, <code>$even</code>, <code>$odd</code>, <code>$count</code> son variables implícitas disponibles dentro del bloque <code>&#64;for</code>.</li>
+      <li>La sintaxis clásica (<code>*ngIf</code>, <code>*ngFor</code>, <code>ngSwitch</code>) sigue funcionando — requiere importar desde <code>&#64;angular/common</code>.</li>
+    </ul>
+  </section>
+
+</div>

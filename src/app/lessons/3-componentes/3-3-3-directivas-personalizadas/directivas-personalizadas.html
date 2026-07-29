@@ -1,0 +1,167 @@
+<div class="lesson-page">
+
+  <header class="lesson-header">
+    <span class="lesson-badge badge-emerald">3.3.3</span>
+    <div>
+      <h2 class="lesson-title">Directivas Personalizadas</h2>
+      <p class="lesson-subtitle">@Directive · ElementRef · @HostListener · @Input en directivas</p>
+    </div>
+  </header>
+
+  <!-- Concepto -->
+  <section class="card">
+    <h3 class="card-title">📖 ¿Qué es una Directiva Personalizada?</h3>
+    <p class="theory-text">
+      Una <strong>directiva de atributo</strong> modifica la apariencia o comportamiento de un elemento
+      <em>sin cambiar el template</em>. Se aplica como un atributo HTML normal y tiene acceso
+      directo al elemento host a través de <code>ElementRef</code>.
+    </p>
+    <div class="anatomy-grid">
+      <div class="anatomy-item">
+        <code>@Directive(&#123; selector: '[appNombre]' &#125;)</code>
+        <span>Define el selector CSS — se usa como atributo</span>
+      </div>
+      <div class="anatomy-item">
+        <code>ElementRef</code>
+        <span>Inyecta una referencia al elemento DOM host</span>
+      </div>
+      <div class="anatomy-item">
+        <code>@HostListener('evento')</code>
+        <span>Escucha eventos del elemento host</span>
+      </div>
+      <div class="anatomy-item">
+        <code>@Input()</code>
+        <span>Recibe datos desde el template padre</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ResaltarDirective demo -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo ① — <code>appResaltar</code> — Interactividad por hover</h3>
+    <div class="demo-row">
+      <div class="demo-controls">
+        <label class="field-label">
+          Color fondo: <code>[appResaltar]</code>
+          <input type="color" value="#f59e0b" (input)="colorFondoResaltar.set($any($event.target).value + '66')" style="display:block;margin-top:4px"/>
+        </label>
+        <label class="field-label mt-3">
+          Color borde: <code>[colorBorde]</code>
+          <input type="color" value="#f59e0b" (input)="colorBordeResaltar.set($any($event.target).value)" style="display:block;margin-top:4px"/>
+        </label>
+        <div class="info-box mt-3" style="font-size:0.72rem">
+          Pasa el cursor sobre los elementos de la derecha para ver el efecto
+        </div>
+      </div>
+      <div class="demo-output">
+        <div class="items-grid">
+          <!-- appResaltar sin binding → valor por defecto -->
+          <div
+            class="game-item"
+            appResaltar
+            (mouseenter)="addLog('hover: item-default (valor por defecto)')"
+          >
+            <span>🗡️</span> Espada de Fuego
+            <div class="item-hint">appResaltar (default)</div>
+          </div>
+
+          <!-- appResaltar con valor dinámico desde signals -->
+          <div
+            class="game-item"
+            [appResaltar]="colorFondoResaltar()"
+            [colorBorde]="colorBordeResaltar()"
+            (mouseenter)="addLog('hover: item con color dinámico')"
+          >
+            <span>🛡️</span> Escudo Rúnico
+            <div class="item-hint">[appResaltar]="colorFondo"</div>
+          </div>
+
+          <!-- appResaltar con color verde -->
+          <div
+            class="game-item"
+            [appResaltar]="'rgba(16, 185, 129, 0.15)'"
+            [colorBorde]="'#10b981'"
+            (mouseenter)="addLog('hover: item verde')"
+          >
+            <span>✨</span> Poción de Vida
+            <div class="item-hint">[appResaltar]="'rgba(16,185,129,.15)'"</div>
+          </div>
+
+          <!-- appResaltar con color púrpura -->
+          <div
+            class="game-item"
+            [appResaltar]="'rgba(129, 140, 248, 0.15)'"
+            [colorBorde]="'#818cf8'"
+            (mouseenter)="addLog('hover: item púrpura')"
+          >
+            <span>📖</span> Libro de Hechizos
+            <div class="item-hint">[colorBorde]="'#818cf8'"</div>
+          </div>
+        </div>
+        @if (log().length > 0) {
+          <div class="output-log mt-3">
+            @for (e of log(); track $index) {
+              <div>{{ e }}</div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">resaltar.directive.ts</div>
+      <pre class="code-block"><code>{{ codeDirective }}</code></pre>
+    </div>
+    <div class="code-tabs mt-2">
+      <div class="code-tab-label">template — uso de la directiva</div>
+      <pre class="code-block"><code>{{ codeUsage }}</code></pre>
+    </div>
+  </section>
+
+  <!-- ParpadearDirective demo -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo ② — <code>appParpadear</code> — setInterval + ngOnDestroy</h3>
+    <div class="demo-row">
+      <div class="demo-controls">
+        <label class="field-label">
+          Velocidad: {{ velocidadMs() }}ms
+          <input type="range" min="100" max="2000" step="100" [value]="velocidadMs()" (input)="velocidadMs.set(+$any($event.target).value); mostrarParpadeo.set(false)" class="range-input mt-1"/>
+        </label>
+        <div class="btn-row mt-3">
+          <button class="btn btn-amber btn-sm" (click)="mostrarParpadeo.set(true)">Montar</button>
+          <button class="btn btn-red btn-sm"   (click)="mostrarParpadeo.set(false)">Desmontar</button>
+        </div>
+        <div class="info-box mt-3" style="font-size:0.72rem">
+          Al desmontar el componente, <code>ngOnDestroy</code> limpia el <code>setInterval</code> automáticamente.
+        </div>
+      </div>
+      <div class="demo-output alerta-container">
+        @if (mostrarParpadeo()) {
+          <div class="alerta-box" appParpadear [velocidad]="velocidadMs()">
+            ⚠️ ALERTA DE ATAQUE
+          </div>
+          <p class="alerta-note">velocidad = {{ velocidadMs() }}ms</p>
+        } @else {
+          <div class="empty-state">
+            Directiva desmontada — <code>ngOnDestroy</code> detuvo el intervalo
+          </div>
+        }
+      </div>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">parpadear.directive.ts</div>
+      <pre class="code-block"><code>{{ codeParpadear }}</code></pre>
+    </div>
+  </section>
+
+  <section class="card key-points">
+    <h3 class="card-title">✅ Puntos Clave</h3>
+    <ul class="key-list">
+      <li><code>@Directive(&#123; selector: '[appNombre]' &#125;)</code> — el selector entre corchetes indica que se usa como atributo, no como etiqueta.</li>
+      <li><code>ElementRef&lt;T&gt;</code> se inyecta via constructor y da acceso a <code>.nativeElement</code> para manipular el DOM.</li>
+      <li><code>@HostListener('evento')</code> escucha eventos del elemento donde se aplica la directiva — sin necesidad de <code>addEventListener</code> manual.</li>
+      <li><code>@Input('appNombre')</code> — el alias en el decorador permite que <code>[appNombre]="valor"</code> pase el dato directamente al selector.</li>
+      <li>Siempre limpiar recursos en <code>ngOnDestroy</code>: intervalos, timeouts, subscripciones.</li>
+    </ul>
+  </section>
+
+</div>

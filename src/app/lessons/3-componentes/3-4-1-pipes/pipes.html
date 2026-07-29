@@ -1,0 +1,185 @@
+<div class="lesson-page">
+
+  <header class="lesson-header">
+    <span class="lesson-badge badge-emerald">3.4.1</span>
+    <div>
+      <h2 class="lesson-title">Pipes</h2>
+      <p class="lesson-subtitle">Transformadores de datos · Pipes integrados · Pipe personalizado TiempoJuegoPipe</p>
+    </div>
+  </header>
+
+  <!-- Concepto -->
+  <section class="card">
+    <h3 class="card-title">📖 ¿Qué es un Pipe?</h3>
+    <p class="theory-text">
+      Un <strong>pipe</strong> transforma un valor en el template usando la sintaxis <code>valor | nombre</code>.
+      Angular incluye pipes para texto, números, fechas, y más. También puedes crear los tuyos con <code>@Pipe</code>.
+    </p>
+    <div class="pipe-anatomy">
+      <div class="pipe-part part-value">valor</div>
+      <div class="pipe-sep">|</div>
+      <div class="pipe-part part-name">nombre</div>
+      <div class="pipe-sep">:</div>
+      <div class="pipe-part part-param">param1</div>
+      <div class="pipe-sep">:</div>
+      <div class="pipe-part part-param">param2</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-part part-result">resultado transformado</div>
+    </div>
+  </section>
+
+  <!-- Pipes de texto -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo ① — Pipes de Texto</h3>
+    <div class="demo-row">
+      <div class="demo-controls">
+        <label class="field-label">
+          Nombre del jugador:
+          <input class="demo-input mt-1" [value]="nombre()" (input)="nombre.set($any($event.target).value)"/>
+        </label>
+        <label class="field-label mt-3">
+          Descripción (para slice):
+          <textarea class="demo-textarea mt-1" rows="3" [value]="desc()" (input)="desc.set($any($event.target).value)"></textarea>
+        </label>
+      </div>
+      <div class="demo-output">
+        <table class="pipe-table">
+          <thead>
+            <tr><th>Template</th><th>Resultado</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>nombre | uppercase</code></td>
+              <td class="result">{{ nombre() | uppercase }}</td>
+            </tr>
+            <tr>
+              <td><code>nombre | lowercase</code></td>
+              <td class="result">{{ nombre() | lowercase }}</td>
+            </tr>
+            <tr>
+              <td><code>nombre | titlecase</code></td>
+              <td class="result">{{ nombre() | titlecase }}</td>
+            </tr>
+            <tr>
+              <td><code>desc | slice:0:30</code></td>
+              <td class="result">{{ desc() | slice:0:30 }}…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pipes numéricos y fecha -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo ② — Pipes Numéricos y de Fecha</h3>
+    <div class="demo-row">
+      <div class="demo-controls">
+        <label class="field-label">
+          Puntuación: {{ puntuacion() | number:'1.0-0' }}
+          <input type="range" min="0" max="9999999" step="1000" [value]="puntuacion()" (input)="puntuacion.set(+$any($event.target).value)" class="range-input mt-1"/>
+        </label>
+        <label class="field-label mt-3">
+          Precio: {{ precio() | currency:'MXN':'symbol':'1.2-2' }}
+          <input type="range" min="0" max="50000" step="100" [value]="precio()" (input)="precio.set(+$any($event.target).value)" class="range-input mt-1"/>
+        </label>
+      </div>
+      <div class="demo-output">
+        <table class="pipe-table">
+          <thead>
+            <tr><th>Template</th><th>Resultado</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>| number:'1.0-0'</code></td>
+              <td class="result result-num">{{ puntuacion() | number:'1.0-0' }}</td>
+            </tr>
+            <tr>
+              <td><code>| number:'1.2-2'</code></td>
+              <td class="result">{{ puntuacion() | number:'1.2-2' }}</td>
+            </tr>
+            <tr>
+              <td><code>| currency:'MXN'</code></td>
+              <td class="result result-num">{{ precio() | currency:'MXN' }}</td>
+            </tr>
+            <tr>
+              <td><code>| currency:'USD'</code></td>
+              <td class="result">{{ precio() | currency:'USD' }}</td>
+            </tr>
+            <tr>
+              <td><code>| date:'dd/MM/yyyy'</code></td>
+              <td class="result">{{ fechaScore | date:'dd/MM/yyyy' }}</td>
+            </tr>
+            <tr>
+              <td><code>| date:'medium'</code></td>
+              <td class="result">{{ fechaScore | date:'medium' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom pipe TiempoJuegoPipe -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo ③ — <code>TiempoJuegoPipe</code> — Pipe Personalizado</h3>
+    <p class="theory-text">Un pipe personalizado implementa <code>PipeTransform</code> y su método <code>transform()</code> recibe el valor y los parámetros adicionales:</p>
+    <div class="demo-row">
+      <div class="demo-controls">
+        <label class="field-label">
+          Tiempo en segundos: <strong>{{ tiempoSegundos() }}</strong>
+          <input type="range" min="0" max="3599" [value]="tiempoSegundos()" (input)="tiempoSegundos.set(+$any($event.target).value)" class="range-input mt-1"/>
+        </label>
+        <div class="timer-preview mt-3">
+          <div class="timer-display">{{ tiempoSegundos() | tiempoJuego }}</div>
+          <div class="timer-label">formato 'corto'</div>
+        </div>
+        <div class="timer-preview mt-2">
+          <div class="timer-display-lg">{{ tiempoSegundos() | tiempoJuego:'largo' }}</div>
+          <div class="timer-label">formato 'largo'</div>
+        </div>
+      </div>
+      <div class="demo-output">
+        <table class="pipe-table">
+          <thead>
+            <tr><th>Template</th><th>Resultado</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>| tiempoJuego</code></td>
+              <td class="result result-num">{{ tiempoSegundos() | tiempoJuego }}</td>
+            </tr>
+            <tr>
+              <td><code>| tiempoJuego:'largo'</code></td>
+              <td class="result">{{ tiempoSegundos() | tiempoJuego:'largo' }}</td>
+            </tr>
+            <tr>
+              <td><code>| json</code></td>
+              <td class="result result-json">{{ objetoEstado | json }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">tiempo-juego.pipe.ts</div>
+      <pre class="code-block"><code>{{ codeTiempoJuegoPipe }}</code></pre>
+    </div>
+    <div class="code-tabs mt-2">
+      <div class="code-tab-label">uso en template</div>
+      <pre class="code-block"><code>{{ codePipeUsage }}</code></pre>
+    </div>
+  </section>
+
+  <section class="card key-points">
+    <h3 class="card-title">✅ Puntos Clave</h3>
+    <ul class="key-list">
+      <li>Sintaxis: <code>valor | pipe</code> — los parámetros se separan con <code>:</code> → <code>numero | number:'1.2-2'</code>.</li>
+      <li>Los pipes son <strong>puros</strong> por defecto: solo se re-ejecutan cuando cambia el valor de entrada.</li>
+      <li>Para crear un pipe: <code>@Pipe(&#123; name: 'nombre' &#125;)</code> + implementar <code>PipeTransform</code> con el método <code>transform()</code>.</li>
+      <li>Se pueden encadenar: <code>nombre | titlecase | slice:0:10</code> — cada pipe recibe el resultado del anterior.</li>
+      <li>Importar los pipes en el array <code>imports</code> del componente: <code>imports: [UpperCasePipe, DecimalPipe, TiempoJuegoPipe]</code>.</li>
+    </ul>
+  </section>
+
+</div>

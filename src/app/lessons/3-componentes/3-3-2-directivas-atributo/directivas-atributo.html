@@ -1,0 +1,131 @@
+<div class="lesson-page">
+
+  <header class="lesson-header">
+    <span class="lesson-badge badge-emerald">3.3.2</span>
+    <div>
+      <h2 class="lesson-title">Directivas de Atributo</h2>
+      <p class="lesson-subtitle">NgClass · NgStyle · shorthands [class.x] y [style.x]</p>
+    </div>
+  </header>
+
+  <!-- NgClass demo -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo ① — <code>[ngClass]</code> — Clases dinámicas</h3>
+    <p class="theory-text"><code>NgClass</code> aplica un conjunto de clases CSS basándose en un objeto, array o string.</p>
+    <div class="demo-row">
+      <div class="demo-controls">
+        <p class="field-label">Estado:</p>
+        <div class="estado-btns mt-2">
+          @for (e of ['jugando', 'pausa', 'gameOver']; track e) {
+            <button
+              class="btn btn-sm"
+              [class.btn-amber]="estadoJuego() === e"
+              [class.btn-ghost]="estadoJuego() !== e"
+              (click)="estadoJuego.set($any(e))"
+            >{{ e }}</button>
+          }
+        </div>
+        <p class="field-label mt-3">HP: <strong>{{ vida() }}</strong></p>
+        <input type="range" min="0" max="100" [value]="vida()" (input)="vida.set(+$any($event.target).value)" class="range-input"/>
+        <div class="toggle-group mt-3">
+          <label class="toggle-label">
+            <input type="checkbox" [checked]="estaActivo()" (change)="estaActivo.set(!estaActivo())"/>
+            <code>activo</code>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" [checked]="tieneEscudo()" (change)="tieneEscudo.set(!tieneEscudo())"/>
+            <code>escudo</code>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" [checked]="tieneBoost()" (change)="tieneBoost.set(!tieneBoost())"/>
+            <code>boost</code>
+          </label>
+        </div>
+      </div>
+      <div class="demo-output">
+        <div class="player-hud" [ngClass]="hudClases">
+          <div class="hud-avatar">🚀</div>
+          <div class="hud-info">
+            <div class="hud-nombre">Jugador-1</div>
+            <div class="hud-estado">Estado: {{ estadoJuego() }}</div>
+            <div class="hp-bar-bg mt-2">
+              <div class="hp-bar" [class.hp-full]="nivelVida === 'full'" [class.hp-medio]="nivelVida === 'medio'" [class.hp-bajo]="nivelVida === 'bajo'" [class.hp-critico]="nivelVida === 'critico'" [style.width.%]="vida()"></div>
+            </div>
+            <div class="hud-nivel">HP: {{ vida() }} — nivel {{ nivelVida }}</div>
+          </div>
+          <div class="hud-badges">
+            @if (tieneEscudo()) { <span class="hud-badge badge-escudo">🛡</span> }
+            @if (tieneBoost())  { <span class="hud-badge badge-boost">⚡</span>  }
+          </div>
+        </div>
+        <div class="clases-activas mt-3">
+          <span class="clases-label">Clases activas:</span>
+          @for (entry of hudClases | keyvalue; track entry.key) {
+            @if (entry.value) {
+              <span class="chip chip-blue">{{ entry.key }}</span>
+            }
+          }
+        </div>
+      </div>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">ngClass — sintaxis objeto / shorthand</div>
+      <pre class="code-block"><code>{{ codeNgClass }}</code></pre>
+    </div>
+  </section>
+
+  <!-- NgStyle demo -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo ② — <code>[ngStyle]</code> — Estilos dinámicos</h3>
+    <p class="theory-text"><code>NgStyle</code> aplica un objeto de propiedades CSS directamente al elemento.</p>
+    <div class="demo-row">
+      <div class="demo-controls">
+        <label class="field-label">
+          Color: <code>[style.color]</code>
+          <input type="color" [value]="colorTexto()" (input)="colorTexto.set($any($event.target).value)" style="display:block;margin-top:4px"/>
+        </label>
+        <label class="field-label mt-3">
+          Tamaño: <code>[style.font-size.px]</code> = {{ tamanoFuente() }}px
+          <input type="range" min="10" max="36" [value]="tamanoFuente()" (input)="tamanoFuente.set(+$any($event.target).value)" class="range-input mt-1"/>
+        </label>
+        <label class="field-label mt-3">
+          Opacidad: <code>[style.opacity]</code> = {{ opacidad() / 100 | number:'1.2-2' }}
+          <input type="range" min="10" max="100" [value]="opacidad()" (input)="opacidad.set(+$any($event.target).value)" class="range-input mt-1"/>
+        </label>
+        <label class="field-label mt-3">
+          Rotación: <code>[style.transform]</code> = {{ rotacion() }}°
+          <input type="range" min="-180" max="180" [value]="rotacion()" (input)="rotacion.set(+$any($event.target).value)" class="range-input mt-1"/>
+        </label>
+      </div>
+      <div class="demo-output" style="align-items:center;justify-content:center;display:flex;flex-direction:column;gap:16px">
+        <!-- ngStyle — sintaxis objeto -->
+        <div class="nave-ngstyle" [ngStyle]="estilosNave">
+          🚀 Nave del Jugador
+        </div>
+        <!-- [style.prop] — shorthand equivalente -->
+        <div class="estilos-label">
+          <code>[style.color]="{{ colorTexto() }}"</code><br>
+          <code>[style.font-size.px]="{{ tamanoFuente() }}"</code><br>
+          <code>[style.opacity]="{{ opacidad() / 100 | number:'1.2-2' }}"</code><br>
+          <code>[style.transform]="rotate({{ rotacion() }}deg)"</code>
+        </div>
+      </div>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">ngStyle — sintaxis objeto / shorthand</div>
+      <pre class="code-block"><code>{{ codeNgStyle }}</code></pre>
+    </div>
+  </section>
+
+  <section class="card key-points">
+    <h3 class="card-title">✅ Puntos Clave</h3>
+    <ul class="key-list">
+      <li><code>[ngClass]</code> acepta un <strong>objeto</strong> (<code>&#123;'clase': cond&#125;</code>), un <strong>array</strong> o un <strong>string</strong>.</li>
+      <li><code>[class.nombre]</code> es el shorthand para añadir/quitar una sola clase — más legible para casos simples.</li>
+      <li><code>[ngStyle]</code> acepta un objeto con propiedades CSS en camelCase o kebab-case con comillas.</li>
+      <li><code>[style.font-size.px]="valor"</code> — el sufijo de unidad (<code>.px</code>, <code>.%</code>, <code>.em</code>…) se añade automáticamente al valor.</li>
+      <li>Para animaciones complejas o muchos estados, es mejor usar clases CSS + <code>[ngClass]</code> que <code>[ngStyle]</code>.</li>
+    </ul>
+  </section>
+
+</div>

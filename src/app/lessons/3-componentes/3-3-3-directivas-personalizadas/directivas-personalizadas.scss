@@ -1,0 +1,106 @@
+@use '../../shared-lesson' as *;
+
+/* ── Layout ──────────────────────────────────────────── */
+.demo-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.demo-output {
+  background: #1e293b;
+  border: 1px dashed #334155;
+  border-radius: 10px;
+  padding: 14px;
+  min-height: 140px;
+}
+
+/* ── Anatomy grid ────────────────────────────────────── */
+.anatomy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.anatomy-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  background: #1e293b;
+  border-radius: 6px;
+  font-size: 0.78rem;
+
+  code { @extend .inline-code; }
+  span { color: #64748b; font-size: 0.72rem; }
+}
+
+/* ── Items grid ──────────────────────────────────────── */
+.items-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.game-item {
+  padding: 12px;
+  background: #0f172a;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  cursor: default;
+
+  span { margin-right: 4px; }
+}
+
+.item-hint {
+  margin-top: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.6rem;
+  color: #475569;
+}
+
+/* ── Alerta demo ─────────────────────────────────────── */
+.alerta-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  gap: 8px;
+}
+
+.alerta-box {
+  background: rgba(239, 68, 68, 0.12);
+  border: 2px solid rgba(239, 68, 68, 0.4);
+  color: #f87171;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+.alerta-note {
+  font-size: 0.72rem;
+  color: #475569;
+  margin: 0;
+}
+
+.empty-state {
+  color: #475569;
+  font-size: 0.8rem;
+  text-align: center;
+  code { @extend .inline-code; }
+}
+
+/* ── Misc ────────────────────────────────────────────── */
+.range-input { display: block; width: 100%; accent-color: #f59e0b; }
+.btn-row { display: flex; gap: 6px; }
+.mt-1 { margin-top: 4px; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }

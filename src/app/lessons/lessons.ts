@@ -60,6 +60,11 @@ export class LessonsComponent {
         { path: '3-1-1', number: '3.1.1', title: 'Ciclo de Vida' },
         { path: '3-1-2', number: '3.1.2', title: '@Input y @Output' },
         { path: '3-1-3', number: '3.1.3', title: 'ViewChild y ContentChild' },
+        { path: '3-2-1', number: '3.2.1', title: 'Templates Avanzados' },
+        { path: '3-3-1', number: '3.3.1', title: 'Directivas Estructurales' },
+        { path: '3-3-2', number: '3.3.2', title: 'Directivas de Atributo' },
+        { path: '3-3-3', number: '3.3.3', title: 'Directivas Personalizadas' },
+        { path: '3-4-1', number: '3.4.1', title: 'Pipes' },
       ],
     },
   ];

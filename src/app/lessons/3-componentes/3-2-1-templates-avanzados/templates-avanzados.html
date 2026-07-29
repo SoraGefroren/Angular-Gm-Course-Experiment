@@ -1,0 +1,154 @@
+<div class="lesson-page">
+
+  <header class="lesson-header">
+    <span class="lesson-badge badge-emerald">3.2.1</span>
+    <div>
+      <h2 class="lesson-title">Templates Avanzados</h2>
+      <p class="lesson-subtitle">Property Binding avanzado · Event Binding con $event · Template Reference Variables</p>
+    </div>
+  </header>
+
+  <!-- Property Binding avanzado -->
+  <section class="card">
+    <h3 class="card-title">📖 Property Binding Avanzado</h3>
+    <p class="theory-text">Además de <code>[propiedad]="valor"</code>, hay shorthands muy útiles para clases, estilos y atributos:</p>
+    <div class="pb-grid">
+      <div class="pb-row"><code>[class.nombre]="condicion"</code><span>Añade/quita clase CSS según booleano</span></div>
+      <div class="pb-row"><code>[style.prop.unidad]="valor"</code><span>Estilo con unidad integrada (<code>.px</code>, <code>.%</code>, etc.)</span></div>
+      <div class="pb-row"><code>[attr.nombre]="valor"</code><span>Para atributos HTML que no son props del DOM</span></div>
+    </div>
+  </section>
+
+  <!-- Demo: barra de vida con clases y estilos dinámicos -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo ① — Clases y Estilos Dinámicos</h3>
+    <div class="demo-row">
+      <div class="demo-controls">
+        <label class="field-label">
+          Vida del jugador: <strong>{{ vida() }}</strong>
+          <input type="range" min="0" max="100" [value]="vida()" (input)="vida.set(+$any($event.target).value)" class="range-input"/>
+        </label>
+        <label class="toggle-label mt-3">
+          <input type="checkbox" [checked]="tieneEscudo()" (change)="tieneEscudo.set(!tieneEscudo())"/>
+          <code>[class.escudo]="tieneEscudo"</code>
+        </label>
+        <label class="toggle-label mt-2">
+          <input type="checkbox" [checked]="esVisible()" (change)="esVisible.set(!esVisible())"/>
+          <code>[style.opacity]="{{ esVisible() ? '1' : '0' }}"</code>
+        </label>
+        <label class="field-label mt-3">
+          Color de la nave: <code>[style.color]</code>
+          <input type="color" [value]="colorNave()" (input)="colorNave.set($any($event.target).value)" style="margin-top:4px"/>
+        </label>
+      </div>
+      <div class="demo-output">
+        <!-- [class.peligro] → clase condicional -->
+        <!-- [style.width.%] → estilo con unidad integrada -->
+        <div class="hud-preview">
+          <div class="hp-label">HP</div>
+          <div class="hp-bar-bg">
+            <div
+              class="hp-bar"
+              [class.hp-saludable]="estadoVida === 'saludable'"
+              [class.hp-herido]="estadoVida === 'herido'"
+              [class.hp-critico]="estadoVida === 'critico'"
+              [style.width.%]="vida()"
+            ></div>
+          </div>
+          <div class="hp-value">{{ vida() }}%</div>
+
+          <div
+            class="nave-preview mt-3"
+            [class.nave-escudo]="tieneEscudo()"
+            [style.color]="colorNave()"
+            [style.opacity]="esVisible() ? 1 : 0"
+          >
+            🚀 Nave del Jugador
+          </div>
+          <div class="estado-tag" [class.tag-ok]="estadoVida === 'saludable'" [class.tag-warn]="estadoVida === 'herido'" [class.tag-crit]="estadoVida === 'critico'">
+            Estado: {{ estadoVida }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">property-binding.html</div>
+      <pre class="code-block"><code>{{ codePropertyBinding }}</code></pre>
+    </div>
+  </section>
+
+  <!-- Demo: Event Binding + $event -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo ② — Event Binding y <code>$event</code></h3>
+    <div class="demo-row">
+      <div class="demo-controls">
+        <div
+          class="nave-zone"
+          (mouseenter)="onMouseEnter()"
+          (mouseleave)="onMouseLeave()"
+        >🚀 Pasa el cursor aquí<br><small>(mouseenter) (mouseleave)</small></div>
+        <input
+          class="demo-input mt-3"
+          placeholder="(keydown) → escribe aquí"
+          (keydown)="onKeyDown($event)"
+        />
+        <input
+          class="demo-input mt-2"
+          placeholder="(input) → $event.target.value"
+          (input)="onInputEvent($event)"
+        />
+      </div>
+      <div class="demo-output flex-col">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span class="log-title">Log de eventos</span>
+          <button class="btn btn-ghost btn-sm" (click)="clearLog()">Limpiar</button>
+        </div>
+        <div class="output-log" style="flex:1">
+          @if (log().length === 0) {
+            <span class="output-empty">Interactúa con los controles...</span>
+          }
+          @for (e of log(); track $index) {
+            <div class="log-event">{{ e }}</div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">event-binding.html</div>
+      <pre class="code-block"><code>{{ codeEventBinding }}</code></pre>
+    </div>
+  </section>
+
+  <!-- Demo: Template Reference Variables -->
+  <section class="card">
+    <h3 class="card-title">🎮 Demo ③ — Template Reference Variables <code>#nombre</code></h3>
+    <p class="theory-text">Una <strong>variable de referencia</strong> nombra un elemento para usarlo dentro del mismo template, sin pasar por TypeScript:</p>
+    <div class="ref-demo">
+      <div class="ref-row">
+        <!-- #campo es la variable de referencia -->
+        <input #campo class="demo-input" type="text" placeholder="Escribe algo y haz clic en Buscar..."/>
+        <!-- campo.value se lee directamente aquí, en el template -->
+        <button class="btn btn-blue btn-sm" (click)="buscarConRef(campo.value)">🔍 Buscar</button>
+      </div>
+      <div class="ref-result">
+        Llamada: <code>buscarConRef(campo.value)</code> — sin two-way binding ni ngModel
+      </div>
+    </div>
+    <div class="code-tabs mt-3">
+      <div class="code-tab-label">template-ref.html</div>
+      <pre class="code-block"><code>{{ codeTemplateRef }}</code></pre>
+    </div>
+  </section>
+
+  <section class="card key-points">
+    <h3 class="card-title">✅ Puntos Clave</h3>
+    <ul class="key-list">
+      <li><code>[class.nombre]="expr"</code> añade la clase si la expresión es truthy — más limpio que <code>ngClass</code> para casos simples.</li>
+      <li><code>[style.width.%]="valor"</code> — el sufijo de unidad (<code>.px</code>, <code>.%</code>, etc.) se añade automáticamente.</li>
+      <li><code>$event</code> en event binding es el objeto del evento DOM original (MouseEvent, KeyboardEvent, etc.).</li>
+      <li><code>(keydown.enter)</code> filtra directamente por tecla sin necesidad de <code>if (e.key === 'Enter')</code> en el código.</li>
+      <li><code>#campoBusqueda</code> crea una referencia local al elemento, usable en cualquier parte del mismo template.</li>
+    </ul>
+  </section>
+
+</div>

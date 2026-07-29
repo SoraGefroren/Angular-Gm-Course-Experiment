@@ -1,0 +1,124 @@
+@use '../../shared-lesson' as *;
+
+/* ── Demo layout ─────────────────────────────────────── */
+.demo-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.demo-output {
+  background: #1e293b;
+  border: 1px dashed #334155;
+  border-radius: 10px;
+  padding: 14px;
+  min-height: 120px;
+}
+
+/* ── State boxes ─────────────────────────────────────── */
+.state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.85rem;
+
+  &.state-ok   { background: rgba(16,185,129,0.1); color: #34d399; border: 1px solid rgba(16,185,129,0.25); }
+  &.state-warn { background: rgba(239,68,68,0.1);  color: #f87171; border: 1px solid rgba(239,68,68,0.25); }
+  &.state-err  { background: rgba(245,158,11,0.1); color: #fbbf24; border: 1px solid rgba(245,158,11,0.25); }
+}
+
+.state-icon { font-size: 1.5rem; }
+
+.hearts { display: flex; gap: 4px; font-size: 1rem; }
+
+.bonus-box {
+  background: rgba(234,179,8,0.08);
+  border: 1px dashed rgba(234,179,8,0.3);
+  color: #fbbf24;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  text-align: center;
+  code { @extend .inline-code; }
+}
+
+/* ── Enemy list ──────────────────────────────────────── */
+.enemy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.enemy-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  transition: border-color 0.2s;
+
+  &.enemy-jefe {
+    border-color: rgba(239, 68, 68, 0.35);
+    background: rgba(239, 68, 68, 0.04);
+  }
+}
+
+.enemy-index { color: #475569; width: 16px; text-align: right; font-size: 0.72rem; }
+.enemy-icon  { font-size: 1rem; }
+.enemy-name  { flex: 1; color: #e2e8f0; }
+.enemy-badges { display: flex; gap: 4px; flex-wrap: wrap; }
+
+.empty-state {
+  text-align: center;
+  color: #475569;
+  padding: 24px;
+  font-size: 0.85rem;
+  small { display: block; margin-top: 4px; color: #334155; font-size: 0.72rem; }
+}
+
+/* ── Switch state screen ─────────────────────────────── */
+.state-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px;
+  text-align: center;
+}
+
+.state-icon-lg {
+  font-size: 2.5rem;
+  &.pulse-anim {
+    animation: fly 1s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes fly {
+  from { transform: translateY(-4px); }
+  to   { transform: translateY(4px);  }
+}
+
+.state-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: 0.1em;
+}
+.state-sub { font-size: 0.75rem; color: #64748b; }
+
+/* ── Button layouts ──────────────────────────────────── */
+.btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn-col { display: flex; flex-direction: column; gap: 4px; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.mt-4 { margin-top: 16px; }
